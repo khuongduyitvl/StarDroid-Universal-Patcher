@@ -1,0 +1,34 @@
+# Private signing keys
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+*.pfx
+keystore.properties
+local.properties
+.env
+.env.*
+
+# Build output
+*.apk
+*.aab
+*.obb
+*.class
+*.dex
+*.log
+build/
+build-native/
+.gradle/
+.idea/
+.venv/
+__pycache__/
+
+# Proprietary game assets
+*.mpq
+*.MPQ
+*.casc
+
+# Local tools
+.tools/
+tools/
