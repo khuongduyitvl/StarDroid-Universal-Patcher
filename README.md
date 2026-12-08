@@ -1,5 +1,17 @@
 # StarDroid Universal Patcher V2.2.1
 
+## V2.2.2 Visual Edition — validated release candidate
+
+Developed by **khuongduyitvl** (patcher and modifications). Original StarDroid by ToadWarrior; powered by OpenBW.
+
+- Six background modes: Auto, Terran, Protoss, Zerg, Universe, Classic. Static Canvas graphics without a dark overlay; preferences saved separately in game and patcher.
+- Maintainer-reported tests: game 12/12, patcher 8/8 PASS.
+- Game versionCode 224, patcher versionCode 7, signed catalog sequence 5. Native libraries and original payload assets verified unchanged during build.
+- Supported upstream: 1.9.40. Extended capacity remains single-player only.
+- Patcher SHA-256: `a1ae8f379d59ed03c8e3118b3b596d59bce023c839270aa2f97ba2056236b21b`.
+
+V2.2.2 release assets and updated source are pending upload from the Windows build machine. V2.2.1 remains the published baseline until upload is confirmed. Third-party redistribution rights remain under review.
+
 ## V2.2.1 Branding Edition — Stable release
 
 Developed by **khuongduyitvl** (original patcher and modifications). Original StarDroid by ToadWarrior; powered by OpenBW.
