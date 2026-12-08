@@ -1,0 +1,573 @@
+diff --git a/native-engine/actions.h b/native-engine/actions.h
+index 28baca7..118100b 100644
+--- a/native-engine/actions.h
++++ b/native-engine/actions.h
+@@ -1014,7 +1014,7 @@ struct action_functions: state_functions {
+ 				if (!unit_can_build(u, unit_type)) continue;
+ 			} else continue;
+ 			if (u->order_type->id == Orders::ZergUnitMorph) continue;
+-			if(race!=race_t::none&&required>fp1::zero()&&st.supply_used[owner][(size_t)race]+reserved_supply+required>std::min(available_supply(owner,(size_t)race),fp1::integer(200))){shortage=supply_shortage=true;continue;}
++			if(race!=race_t::none&&required>fp1::zero()&&st.supply_used[owner][(size_t)race]+reserved_supply+required>std::min(available_supply(owner,(size_t)race),max_supply95(owner,(size_t)race))){shortage=supply_shortage=true;continue;}
+             if (!build_queue_push(u, unit_type)) {shortage=true;continue;}
+             reserved_supply+=required;
+ 			set_unit_order(u, get_order_type(Orders::ZergUnitMorph));
+diff --git a/native-engine/bwgame.h b/native-engine/bwgame.h
+index 5f910f1..4732a61 100644
+--- a/native-engine/bwgame.h
++++ b/native-engine/bwgame.h
+@@ -1,3 +1,4 @@
++#include "capacity223.h"
+ #ifndef BWGAME_BWGAME_H
+ #define BWGAME_BWGAME_H
+ 
+@@ -387,7 +388,7 @@ struct state_base_non_copyable {
+ 	intrusive_list<unit_t, void, &unit_t::cloaked_unit_link> cloaked_units;
+ 	intrusive_list<unit_t, psionic_matrix_link_f> psionic_matrix_units;
+ 
+-	object_container<unit_t, 3400, 17, 1700> units_container;
++	object_container<unit_t, 10000, 17, 1700, 3400> units_container;
+ 
+ 	intrusive_list<bullet_t, default_link_f> active_bullets;
+ 	object_container<bullet_t, 8292, 10, 100, 100> bullets_container;
+@@ -2474,7 +2475,7 @@ struct state_functions {
+ 	}
+ 
+     fp1 max_supply95(int owner, size_t race) const {
+-        return game_st.eud_enabled95 ? st.eud_supply_max95.at(owner).at(race) : fp1::integer(200);
++        return game_st.eud_enabled95 ? st.eud_supply_max95.at(owner).at(race) : fp1::integer((game_st.match_options113 & 16u) ? 400 : 200);
+     }
+ 
+ 	bool has_available_supply_for(int owner, const unit_type_t* unit_type, bool show_error = false) const {
+@@ -17906,7 +17907,7 @@ struct state_functions {
+ 			}
+ 		}
+ 		if (queue) {
+-			if (u->order_queue_count < 8 && st.active_orders_size < (game_st.remastered_replay159 ? st.orders_container.allocation_limit * 9 / 10 : 1800)) {
++			if (u->order_queue_count < 8 && st.active_orders_size < (st.orders_container.allocation_limit * 9 / 10)) {
+ 				queue_order_back(u, order_type, target);
+ 			}
+ 		} else {
+@@ -21058,11 +21059,11 @@ struct state_copier {
+         r.orders_container.allocation_limit=st.orders_container.allocation_limit;
+     }
+ 
+-	std::array<bool, 3400> unit_copied{};
+-	std::array<bool, 100> bullet_copied{};
+-	std::array<bool, 5000> sprite_copied{};
+-	std::array<bool, 10000> image_copied{};
+-	std::array<bool, 4000> order_copied{};
++	std::array<bool, 10000> unit_copied{};
++	std::array<bool, 8292> bullet_copied{};
++	std::array<bool, 15000> sprite_copied{};
++	std::array<bool, 30000> image_copied{};
++	std::array<bool, 12000> order_copied{};
+ 	unit_t* unit(const unit_t* v) {
+ 		size_t index = v->index;
+ 		auto* u = r.units_container.get(index, false);
+@@ -21288,6 +21289,7 @@ struct game_load_functions : state_functions {
+     }
+ 
+ 	struct setup_info_t {
++        unsigned capacity_options223 = 128u;
+ 		std::array<bool, 12> create_melee_units_for_player{};
+ 		int victory_condition = 0;
+ 		int tournament_mode = 0;
+@@ -23603,11 +23605,13 @@ struct game_load_functions : state_functions {
+ 		}
+ 
+ 		use_map_settings = setup_info.victory_condition == 0 && setup_info.tournament_mode == 0 && setup_info.starting_units == 0;
+-        if (setup_info.extended_unit_limits && !game_st.eud_enabled95) {
+-            st.units_container.allocation_limit=3400;
+-            st.sprites_container.allocation_limit=5000;
+-            st.images_container.allocation_limit=10000;
+-            st.orders_container.allocation_limit=4000;
++        if (!game_st.eud_enabled95) {
++            const auto cap = capacity223::limits(
++                setup_info.capacity_options223);
++            st.units_container.allocation_limit=cap.units;
++            st.sprites_container.allocation_limit=cap.sprites;
++            st.images_container.allocation_limit=cap.images;
++            st.orders_container.allocation_limit=cap.orders;
+         }
+         if (use_map_settings) apply_force_settings();
+ 
+diff --git a/native-engine/capacity223.h b/native-engine/capacity223.h
+new file mode 100644
+index 0000000..2784c96
+--- /dev/null
++++ b/native-engine/capacity223.h
+@@ -0,0 +1,48 @@
++#pragma once
++
++#include <cstddef>
++#include <cstdint>
++
++namespace capacity223 {
++
++struct Limits {
++    std::size_t units;
++    std::size_t sprites;
++    std::size_t images;
++    std::size_t orders;
++};
++
++constexpr unsigned MASK = 224u;
++constexpr unsigned OPTIONS_MASK = 255u;
++
++constexpr bool valid(unsigned options) {
++    return (options & ~OPTIONS_MASK) == 0
++        && (options & MASK) <= 128u;
++}
++
++constexpr Limits limits(unsigned options) {
++    switch (options & MASK) {
++        case 32u:
++            return {1700, 2500, 5000, 2000};
++        case 64u:
++            return {5000, 7500, 15000, 6000};
++        case 96u:
++            return {7500, 11250, 22500, 9000};
++        case 128u:
++            return {10000, 15000, 30000, 12000};
++        default:
++            return {3400, 5000, 10000, 4000};
++    }
++}
++
++static_assert(limits(32u).units == 1700);
++static_assert(limits(0u).units == 3400);
++static_assert(limits(64u).units == 5000);
++static_assert(limits(96u).units == 7500);
++static_assert(limits(128u).units == 10000);
++
++static_assert(limits(144u).units == 10000);
++static_assert(valid(144u));
++static_assert(!valid(160u));
++
++}
+diff --git a/native-engine/game_types.h b/native-engine/game_types.h
+index af2e0ad..791ef19 100644
+--- a/native-engine/game_types.h
++++ b/native-engine/game_types.h
+@@ -13,8 +13,8 @@ struct unit_t;
+ 
+ template<typename T>
+ struct unit_id_t {
+-	static constexpr unsigned index_bits = sizeof(T) == 2 ? 11 : 12;
+-	static constexpr unsigned generation_bits = sizeof(T) == 2 ? 5 : 19;
++	static constexpr unsigned index_bits = sizeof(T) == 2 ? 11 : 14;
++	static constexpr unsigned generation_bits = sizeof(T) == 2 ? 5 : 17;
+ 	T raw_value = 0;
+ 	unit_id_t() = default;
+ 	explicit unit_id_t(T raw_value) : raw_value(raw_value) {}
+diff --git a/native-engine/replay.h b/native-engine/replay.h
+index bd4b375..3bc3f3b 100644
+--- a/native-engine/replay.h
++++ b/native-engine/replay.h
+@@ -97,6 +97,7 @@ struct replay_state {
+ struct replay_functions: action_functions {
+     std::function<void(unit_t*)> eud95_initial_kill;
+     bool extended_unit_limits = false;
++    unsigned capacity_options223 = 32u;
+     bool legacy_starting_units195 = false;
+     bool remastered_scv159 = false;
+     bool remastered_replay159 = false, external_forces159 = false, top_bottom159 = false;
+@@ -215,6 +216,7 @@ struct replay_functions: action_functions {
+ 		game_load_functions game_load_funcs(st);
+         game_load_funcs.eud95_initial_kill = eud95_initial_kill;
+         game_load_funcs.setup_info.extended_unit_limits=extended_unit_limits;
++        game_load_funcs.setup_info.capacity_options223=capacity_options223;
+ 		game_load_funcs.load_map_data(map_buffer.data(), map_buffer.size(), [&]() {
+ 			game_load_funcs.game_st.remastered_replay159 = remastered_replay159;
+             game_load_funcs.game_st.remastered_scv159 = remastered_scv159;
+diff --git a/native-engine/ui/gfxtest.cpp b/native-engine/ui/gfxtest.cpp
+index 75e373a..12cd9ad 100644
+--- a/native-engine/ui/gfxtest.cpp
++++ b/native-engine/ui/gfxtest.cpp
+@@ -575,11 +575,11 @@ extern "C" double player_get_value(int player, int index) {
+ 	case 5:
+ 		return m->ui.st.supply_used.at(player)[2].raw_value / 2.0;
+ 	case 6:
+-		return std::min(m->ui.st.supply_available.at(player)[0].raw_value / 2.0, 200.0);
++		return std::min(m->ui.st.supply_available.at(player)[0].raw_value / 2.0, (m->ui.game_st.match_options113 & 16u) ? 400.0 : 200.0);
+ 	case 7:
+-		return std::min(m->ui.st.supply_available.at(player)[1].raw_value / 2.0, 200.0);
++		return std::min(m->ui.st.supply_available.at(player)[1].raw_value / 2.0, (m->ui.game_st.match_options113 & 16u) ? 400.0 : 200.0);
+ 	case 8:
+-		return std::min(m->ui.st.supply_available.at(player)[2].raw_value / 2.0, 200.0);
++		return std::min(m->ui.st.supply_available.at(player)[2].raw_value / 2.0, (m->ui.game_st.match_options113 & 16u) ? 400.0 : 200.0);
+ 	case 9:
+ 		return (double)m->ui.st.current_minerals.at(player);
+ 	case 10:
+@@ -681,3 +681,4 @@ int main() {
+ 	return 0;
+ }
+ 
++
+diff --git a/native-engine/web/campaign_ai.h b/native-engine/web/campaign_ai.h
+index 1f8c94b..8e642aa 100644
+--- a/native-engine/web/campaign_ai.h
++++ b/native-engine/web/campaign_ai.h
+@@ -1950,7 +1950,7 @@ struct campaign_ai : play_ui {
+     }
+     void ai_validate_supply_watches161() const {
+         for(const auto& watches:supply_watches161) {
+-            if(watches.size()>1700||(!supply_recovery161&&!watches.empty()))throw std::runtime_error("Invalid saved AI supply watch count");
++            if(watches.size()>st.units_container.allocation_limit||(!supply_recovery161&&!watches.empty()))throw std::runtime_error("Invalid saved AI supply watch count");
+             a_vector<uint32_t> ids;
+             for(const auto& watch:watches) {
+                 if(!watch.worker.raw_value||watch.worker.raw_value>0x7fffffffu||!watch.worker.index()
+diff --git a/native-engine/web/campaign_skirmish158.h b/native-engine/web/campaign_skirmish158.h
+index 975a0bf..64655d3 100644
+--- a/native-engine/web/campaign_skirmish158.h
++++ b/native-engine/web/campaign_skirmish158.h
+@@ -100,14 +100,14 @@
+     void ai_validate_assaults158() const {
+         for(int owner=0;owner<8;++owner) {
+             size_t total=0;a_vector<uint32_t> used;
+-            if(assaults158[owner].size()>1700)throw std::runtime_error("Invalid saved AI assault count");
++            if(assaults158[owner].size()>st.units_container.allocation_limit)throw std::runtime_error("Invalid saved AI assault count");
+             for(const auto& group:assaults158[owner]) {
+                 if(group.units.empty()||!is_in_map_bounds(group.target)||group.last_progress<0||group.last_progress>ai_clock)
+                     throw std::runtime_error("Invalid saved AI assault state");
+                 total+=group.units.size();
+                 for(auto id:group.units){if(!id.raw_value)throw std::runtime_error("Invalid saved AI assault unit");used.push_back(id.raw_value);}
+             }
+-            if(total>1700)throw std::runtime_error("Invalid saved AI assault capacity");
++            if(total>st.units_container.allocation_limit)throw std::runtime_error("Invalid saved AI assault capacity");
+             std::sort(used.begin(),used.end());
+             if(std::adjacent_find(used.begin(),used.end())!=used.end())throw std::runtime_error("Duplicate saved AI assault reservation");
+             for(size_t i=0;i<=extra_towns[owner].size();++i)for(auto id:(i?extra_towns[owner][i-1]:towns[owner]).attackers)
+diff --git a/native-engine/web/sandbox.h b/native-engine/web/sandbox.h
+index 5a69c7c..6e2e98e 100644
+--- a/native-engine/web/sandbox.h
++++ b/native-engine/web/sandbox.h
+@@ -34,8 +34,9 @@ struct mp_slot { int slot; race_t race; };
+ // initial state (which is what lockstep depends on).
+ template<typename load_data_file_F>
+ void setup_melee_slots(state& st, load_data_file_F&& load_data_file, const mp_slot* slots, size_t n,
+-                       uint32_t* seed_at_setup = nullptr, const uint32_t* retail_seed200 = nullptr) {
++                       uint32_t* seed_at_setup = nullptr, const uint32_t* retail_seed200 = nullptr, unsigned capacity_options223 = 128u) {
+ 	game_load_functions game_load(st);
++	game_load.setup_info.capacity_options223 = capacity_options223;
+ 	game_load.load_map(std::forward<load_data_file_F>(load_data_file), [&]() {
+ 		// The RNG seed as of this exact point is what a replay must record: the replay
+ 		// reader restores it here too, before melee units are placed (which advances it).
+@@ -599,7 +600,7 @@ struct play_ui : ui_functions {
+ 			if(op==19&&(n!=3||outgoing[p+1]>2||outgoing[p+2]>=10||++groupCount>eud109_group_intent_limit109))return false;
+ 			if(op==9||op==10||op==11||op==200||op==201||op==202){
+ 				if(n<2||outgoing[p+1]>12||n!=2+(op>=200?4u:2u)*outgoing[p+1])return false;
+-				if(op>=200)for(unsigned i=0;i<outgoing[p+1];++i){const size_t at=p+2+4*i;uint32_t id=uint32_t(outgoing[at])|uint32_t(outgoing[at+1])<<8|uint32_t(outgoing[at+2])<<16|uint32_t(outgoing[at+3])<<24;if(id>0x7fffffffu||(id&4095u)>3400)return false;}
++				if(op>=200)for(unsigned i=0;i<outgoing[p+1];++i){const size_t at=p+2+4*i;uint32_t id=uint32_t(outgoing[at])|uint32_t(outgoing[at+1])<<8|uint32_t(outgoing[at+2])<<16|uint32_t(outgoing[at+3])<<24;if(id>0x7fffffffu||(id&16383u)>10000)return false;}
+ 			}
+ 			p+=n;
+ 		}
+diff --git a/native/generated/wasm_main.cpp b/native/generated/wasm_main.cpp
+index a9f23b2..4503e91 100644
+--- a/native/generated/wasm_main.cpp
++++ b/native/generated/wasm_main.cpp
+@@ -208,7 +208,8 @@ const a_vector<uint8_t>& mission_sound(int index) {
+ 
+ // Build the game with `n` occupied slots. Every peer must pass an identical slot list (and
+ // the same map) or their initial states differ and lockstep is broken from frame 0.
+-static void init_game(int width, int height, int my_slot, const mp_slot* slots, size_t n, bool campaign = false, int original_ai_slot = -1, unsigned ai_mask = 0, bool free_for_all = false, bool use_map_settings = false, const int* configured_controllers = nullptr, bool observer159 = false, const uint32_t* retail_seed200 = nullptr) {
++static void init_game(int width, int height, int my_slot, const mp_slot* slots, size_t n, bool campaign = false, int original_ai_slot = -1, unsigned ai_mask = 0, bool free_for_all = false, bool use_map_settings = false, const int* configured_controllers = nullptr, bool observer159 = false, const uint32_t* retail_seed200 = nullptr,
++    unsigned capacity_options223 = 128u) {
+     if(original_ai_slot>=0)ai_mask|=1u<<original_ai_slot;
+ 	g_loader = new loader_t(data_loading::data_files_directory<loader_t>(""));
+ 
+@@ -264,6 +265,7 @@ static void init_game(int width, int height, int my_slot, const mp_slot* slots,
+             load.setup_info.tournament_mode = 0;
+             load.setup_info.starting_units = 0;
+             load.setup_info.extended_unit_limits = use_map_settings;
++            load.setup_info.capacity_options223 = capacity_options223;
+             load.setup_info.campaign_resource_areas208 = campaign;
+             load.setup_info.resource_type = 0;
+             load.setup_info.starting_minerals = 0;
+@@ -305,7 +307,7 @@ static void init_game(int width, int height, int my_slot, const mp_slot* slots,
+ 		a_string low;
+ 		for (char c : fn) low += (char)std::tolower((unsigned char)c);
+ 		if (low.find("scenario.chk") != a_string::npos) g_ui->rep_map = out;
+-	}, slots, n, &rep_seed0, retail_seed200);
++	}, slots, n, &rep_seed0, retail_seed200, capacity_options223);
+ 	}
+ 
+     // Freeze-protected EUD payloads derive their key from the original MPQ
+diff --git a/native/match_options113.h b/native/match_options113.h
+index dd2bff8..8d11a3f 100644
+--- a/native/match_options113.h
++++ b/native/match_options113.h
+@@ -2,7 +2,7 @@
+ // Match rules are selected before frame zero and shared by every peer/replay.
+ // 1: all hatcheries' larvae, 2: one larva per press, 4: starting harvest, 8: smart cast.
+ static void configure_match_options113(unsigned options) {
+- if(options&~15u)throw std::runtime_error("Invalid Match Options");
++ if(!capacity223::valid(options))throw std::runtime_error("Invalid Match Options");
+  bwgame::game_load_functions rules(g_ui->st);rules.game_st.match_options113=options;
+  g_ui->original_larvae_selection=!(options&1u);g_ui->single_larva_morph=(options&2u)!=0;
+ }
+diff --git a/native/multiplayer.h b/native/multiplayer.h
+index 6803e19..4959630 100644
+--- a/native/multiplayer.h
++++ b/native/multiplayer.h
+@@ -81,17 +81,18 @@ static void net_validate(const uint8_t* data,size_t size,bool retail=false) {
+    throw std::runtime_error("EUD chat mode disagrees with its session");
+   if(op==211&&!bwgame::valid_eud_chat96(data+p+2,n-2))throw std::runtime_error("Invalid EUD chat bytes");
+   auto reference=[&](size_t at){uint32_t raw=0;for(int k=0;k<4;k++)raw|=uint32_t(data[p+at+k])<<(8*k);
+-   if(raw>0x7fffffffu||(raw&4095)>3400)throw std::runtime_error("Invalid extended unit reference");};
++   if(raw>0x7fffffffu||(raw&16383u)>10000u)throw std::runtime_error("Invalid extended unit reference");};
+   if(op>=200&&op<=202)for(size_t i=0;i<data[p+1];i++)reference(2+4*i);
+   if(op==203||op==204)reference(5);if(op==205)reference(1);
+   p+=n;
+  }
+ }
+ static void configured_init(int width,int height,int slot,const int* races,const int* controllers,int difficulty,bool expansion,bool ffa,bool network,const int* teams=nullptr,bool team_game=false,bool heroes=false,bool use_map_settings=false,const int* colors=nullptr,const std::array<std::string,8>* player_names=nullptr,int host_slot98=-1,unsigned eud_timing_profile99=0,unsigned eud_provider_rate99=24,unsigned eud_options109=0,unsigned match_options113=0,bool local_observer159=false,const uint32_t* retail_seed200=nullptr) {
++ if(retail_seed200)throw std::runtime_error("10K: stock PC LAN is incompatible");
+  const bool network_observer204=network&&slot==-1;
+  if(network_observer204)slot=host_slot98;
+  if(local_observer159&&(network||use_map_settings))throw std::runtime_error("Observer requires a local non-UMS custom game");
+- if(match_options113&~15u)throw std::runtime_error("Invalid Match Options");
++ if(!capacity223::valid(match_options113))throw std::runtime_error("Invalid Match Options");
+  if(slot<0||slot>7||!bwgame::valid_ai_difficulty112(difficulty))throw std::runtime_error("Invalid game setup");
+  if((eud_options109&~3u)||(!use_map_settings&&eud_options109))throw std::runtime_error("Invalid EUD options");
+  if(!bwgame::eud99_valid_timing99(eud_timing_profile99,eud_provider_rate99))throw std::runtime_error("Invalid EUD timing profile");
+@@ -129,7 +130,8 @@ static void configured_init(int width,int height,int slot,const int* races,const
+   stardroid_map116::validate(scenario.data(),scenario.size(),expansion);
+  }
+  close_game();g_skirmish_expansion=expansion;custom_bot_slot=-1;g_terran_ai_level=difficulty;
+- init_game(width,height,slot,slots,n,false,-1,use_map_settings?0:ai,ffa,use_map_settings,controllers,local_observer159,retail_seed200);net_active=network;net_remaining=0;
++ init_game(width,height,slot,slots,n,false,-1,use_map_settings?0:ai,ffa,use_map_settings,controllers,local_observer159,retail_seed200,match_options113);net_active=network;net_remaining=0;
++
+  g_ui->st.eud95.options109=eud_options109;
+  g_ui->st.eud95.timing_profile99=eud_timing_profile99;g_ui->st.eud95.provider_rate99=eud_provider_rate99;
+  if(player_names)for(int i=0;i<8;++i)if(controllers[i]==1&&!(*player_names)[i].empty()) {
+diff --git a/native/replay.h b/native/replay.h
+index 7107bdf..6f50a67 100644
+--- a/native/replay.h
++++ b/native/replay.h
+@@ -7,7 +7,7 @@ constexpr size_t MAX_FILE=128u*1024*1024, MAX_ACTIONS=16u*1024*1024, MAX_MAP=64u
+ constexpr size_t FOOTER_FIXED_BYTES101=8+4+8+8+4+5+12*12+12*4+3+4+4+4+4+4+4+8+4+8;
+ constexpr uint64_t MAGIC=0x3130505244445453ull; // STDDRP01
+ // UMS map rules, per-owner triggers and scenario checkpoints change simulation.
+-constexpr uint32_t ENGINE=221;
++constexpr uint32_t ENGINE=10223;
+ struct Rules {
+  bool present=false,heroes=false,teams=false,defenders=true,network=false,extended=false,observer159=false;int difficulty=2,player=0;unsigned ai=0;
+  uint64_t signature=0,initial=0;
+@@ -74,7 +74,7 @@ template<class Block, class Command> static void walk_validated_actions197(const
+    auto word=[](const uint8_t* data){return unsigned(data[0])|(unsigned(data[1])<<8);};
+    auto unitType=[&](unsigned type,bool nullable=false){need(type<unsigned(bwgame::UnitTypes::None)||(nullable&&type==unsigned(bwgame::UnitTypes::None)),"Invalid replay unit type.");};
+    auto orderType=[&](unsigned type){need(type<unsigned(bwgame::Orders::None),"Invalid replay order type.");};
+-   auto extendedId=[&](const uint8_t* d){uint32_t raw=u32(d);need(raw<=0x7fffffffu&&(raw&4095)<=3400,"Invalid extended replay unit reference.");};
++   auto extendedId=[&](const uint8_t* d){uint32_t raw=u32(d);need(raw<=0x7fffffffu&&(raw&16383u)<=10000u,"Invalid extended replay unit reference.");};
+    if(op>=96&&op<=101)need(p.remastered159,"Remastered commands require a Remastered replay.");
+    auto modernId=[&](const uint8_t* d){uint32_t tag=u32(d);if(tag&&tag!=65535u){unsigned slot=tag&(p.expanded159?8191u:2047u);need(slot&&slot<=(p.expanded159?3400u:1700u),"Invalid Remastered replay unit slot.");}};
+    if((op>=200&&op<=209)||op==211||op==212||op==213||op==214||op==215||op==216)need(p.rules.present,"Extended commands require a StarDroid replay footer.");
+@@ -89,8 +89,8 @@ template<class Block, class Command> static void walk_validated_actions197(const
+           &&owner==p.rules.player&&p.controllers[owner]==bwgame::player_t::controller_occupied,
+           "Repeated critter selection requires an offline StarDroid player recording.");
+      const auto* tag=bytes(4);extendedId(tag);
+-     const unsigned slot=u32(tag)&4095u;
+-     need(slot&&slot<=(p.rules.extended?3400u:1700u),"Invalid critter replay unit slot.");
++     const unsigned slot=u32(tag)&16383u;
++     need(slot&&slot<=capacity223::limits(p.rules.match_options113).units,"Invalid critter replay unit slot.");
+      break;
+     }
+     case 216:need(!p.rules.network&&p.controllers[owner]==bwgame::player_t::controller_occupied,"Cinematic skip requires a single-player human replay.");break;
+@@ -258,7 +258,7 @@ static Parsed parse(const uint8_t* data,size_t size) {
+   auto engine=base.get<uint32_t>();
+   // Previous recordings retain their original EUD field availability and
+   // the160 AI policy, before any trigger or computer script starts.
+-  need(engine==ENGINE||engine==217||engine==207||engine==200||engine==198||engine==197||engine==196||engine==195||engine==194||engine==193||engine==174||engine==171||engine==169||engine==168||engine==161||engine==160,"The selected replay was recorded with a different version of the app.");
++  need(engine==ENGINE,"The selected replay was recorded with a different version of the app.");
+   auto& r=p.rules;r.engine=engine;r.present=true;r.signature=base.get<uint64_t>();r.initial=base.get<uint64_t>();r.ai=base.get<uint32_t>();
+   r.difficulty=base.get<uint8_t>();r.player=base.get<uint8_t>();auto boolean=[&](){unsigned v=base.get<uint8_t>();need(v<=1,"Invalid replay flags.");return v!=0;};r.heroes=boolean();r.teams=boolean();r.defenders=boolean();
+   need(r.ai<256&&bwgame::valid_ai_difficulty112(r.difficulty)&&r.player<8,"Invalid replay setup.");
+@@ -270,12 +270,12 @@ static Parsed parse(const uint8_t* data,size_t size) {
+   if(r.observer159){need(!p.use_map_settings&&!r.network&&__builtin_popcount(r.ai)>=2,"Invalid observer replay setup.");for(int i=0;i<8;i++)need(p.controllers[i]!=bwgame::player_t::controller_occupied,"Observer replay contains a human combatant.");}
+   else need(p.controllers[r.player]==bwgame::player_t::controller_occupied,"Replay player setup does not match its header.");
+   r.timing_profile99=base.get<uint32_t>();r.provider_rate99=base.get<uint32_t>();r.options109=base.get<uint32_t>();r.repulse_layout109=base.get<uint32_t>();
+-  r.match_options113=base.get<uint32_t>();need(!(r.match_options113&~15u),"Invalid replay Match Options.");
++  r.match_options113=base.get<uint32_t>();need(capacity223::valid(r.match_options113),"Invalid replay Match Options.");
+   need(!(r.options109&~3u)&&(p.use_map_settings||!r.options109),"Invalid replay EUD options.");
+   need(r.repulse_layout109<=1,"Invalid replay repulsion layout.");
+   need(bwgame::eud99_valid_timing99(r.timing_profile99,r.provider_rate99),"Invalid replay EUD timing profile.");
+   need(p.use_map_settings||r.timing_profile99==0,"Replay EUD timing profile requires Use Map Settings.");
+-  need(!r.extended||p.use_map_settings,"Extended unit capacity requires a UMS replay.");
++  // Universal 10K supports extended capacity in ordinary matches.
+   need(!p.use_map_settings||(!r.heroes&&!r.teams),"Replay UMS rules conflict with custom-game modes.");
+   const uint32_t archive_size=base.get<uint32_t>();
+   need(archive_size<=eud_archive95::max_blob_size&&base.left()>=20&&archive_size<=base.left()-20,"Invalid replay EUD archive metadata length.");
+@@ -416,6 +416,7 @@ static void open(const uint8_t* data,size_t size) {
+   // network match enabled shared teams (sc4j ReplayStartup.createTriggers).
+   bwgame::replay_functions load(g_ui->st,g_ui->current_action_state,g_ui->current_replay_state);
+   load.extended_unit_limits=(r.present&&r.extended)||p.expanded159;
++  load.capacity_options223=r.present?r.match_options113:(p.expanded159?0u:32u);
+   load.legacy_starting_units195=r.present && r.engine<195;
+   load.remastered_replay159=p.remastered159;load.remastered_scv159=p.scv_fix159;load.external_forces159=p.use_map_settings&&!r.present;load.top_bottom159=p.top_bottom159;
+   g_ui->observer159=r.observer159;g_ui->observer_view159=-1;g_ui->replay_unit_tags159=p.remastered159?(p.expanded159?2:1):0;
+@@ -486,7 +487,7 @@ static void open(const uint8_t* data,size_t size) {
+   }
+   if(r.present){configure_match_options113(r.match_options113);start_worker_harvesting113();configure_hero_mode(r.heroes);bwgame::game_load_functions rules(g_ui->st);rules.game_st.team_game=r.teams;
+    for(int i=0;i<12;i++){g_ui->st.shared_vision[i]=r.vision[i];for(int j=0;j<12;j++)g_ui->st.alliances[i][j]=r.alliances[i][j];}
+-   need(native_save::assets_signature(*g_ui,g_campaign,r.engine<168?25:r.engine<169?26:r.engine<171?27:28)==r.signature,"Replay needs the same game data used to record it.");
++   need(native_save::assets_signature(*g_ui,g_campaign,r.engine==ENGINE?38:(r.engine<168?25:r.engine<169?26:r.engine<171?27:28))==r.signature,"Replay needs the same game data used to record it.");
+    need(uint64_t(bwgame::sim_checksum(g_ui->st))==r.initial,"Replay initial state does not match this build.");
+   }
+   g_ui->rep_on=false;g_ui->spectator=true;g_ui->paused_replay_inspection=true;g_ui->competitive=false;g_ui->outcome=0;g_ui->wnd.create("StarDroid Replay",0,0,640,480);g_ui->resize(640,480);g_ui->set_image_data();
+diff --git a/native/runtime.cpp b/native/runtime.cpp
+index 8af0753..b3c862f 100644
+--- a/native/runtime.cpp
++++ b/native/runtime.cpp
+@@ -209,10 +209,12 @@ static void native_step(){
+ }
+ // The map is reloaded by Java first; the snapshot then replaces its live state.
+ static std::vector<uint8_t> save_game() {
++ 
+  native_save::check(g_ui!=nullptr,"No game is running");native_save::check(!native_replay::is_active(),"Cannot save a replay as a game.");native_save::check(!net_active,"Save/load is unavailable during nearby multiplayer");native_save::HostState host;host.bot_slot=custom_bot_slot;
+  return native_save::save(*g_ui,g_campaign,host);
+ }
+ static void restore_game(std::vector<uint8_t>& bytes) {
++ 
+  invalidate_render_caches165();
+  native_save::check(!native_replay::is_active(),"Cannot load a saved game during replay playback.");
+  native_save::check(g_ui!=nullptr,"No game is running");native_save::check(!net_active,"Save/load is unavailable during nearby multiplayer");
+@@ -687,7 +689,7 @@ JNI(multiplayerInit) jlongArray JNICALL Java_org_openbw_androidtest_NativeBridge
+  net_init(w,h,slot,first,second,expansion);jlong values[]={jlong(net_assets()),jlong(net_hash())};auto a=e->NewLongArray(2);e->SetLongArrayRegion(a,0,2,values);return a;
+  }catch(const std::exception& x){close_game();fail(e,x);return nullptr;}}
+ JNI(configuredInit) jlongArray JNICALL Java_org_openbw_androidtest_NativeBridge_configuredInit(JNIEnv* e,jclass,jint slot,jintArray r,jintArray c,jint level,jboolean expansion,jboolean ffa,jboolean network,jintArray team,jboolean teamGame,jboolean heroes,jboolean useMapSettings,jintArray color,jobjectArray playerNames,jint hostSlot,jint eudTiming,jint eudOptions,jint matchOptions,jboolean localObserver159){try {
+- if(matchOptions<0||matchOptions>15)throw std::runtime_error("Invalid Match Options");
++ if(matchOptions<0||!capacity223::valid(static_cast<unsigned>(matchOptions)))throw std::runtime_error("Invalid Match Options");
+  if(hostSlot<0||hostSlot>=8)throw std::runtime_error("Invalid shared host slot");
+  if(eudOptions<0||eudOptions>3||(!useMapSettings&&eudOptions!=0))throw std::runtime_error("Invalid EUD options");
+  if(eudTiming<0||eudTiming>2||(!useMapSettings&&eudTiming!=0))throw std::runtime_error("Invalid EUD timing setting");
+diff --git a/native/save_state.h b/native/save_state.h
+index 99184e4..eea093f 100644
+--- a/native/save_state.h
++++ b/native/save_state.h
+@@ -1,5 +1,5 @@
+ #pragma once
+-// Portable snapshot schema 36 (also reads schemas 1 through 35). Never persist process pointers, STL storage or padding.
++// Universal 10K portable snapshot schema 38. Never persist process pointers, STL storage or padding.
+ // Pools are allocated before references are decoded; intrusive list order and free
+ // slot generations are retained because both affect deterministic continuation.
+ #include <unordered_map>
+@@ -22,7 +22,8 @@ template<class T> struct Table {
+     uint64_t id(const T* p) {if(!p)return 0;auto i=ids.find(p);check(i!=ids.end(),"Unregistered reference in saved game");return i->second;}
+ };
+ struct Codec {
+-    uint64_t version=36;
++    uint64_t version=38;
++    capacity223::Limits expected_capacity223{};
+     bool reading;std::vector<uint8_t>& bytes;size_t pos=0;state& st;
+     std::array<uint8_t,999> image_palette_baseline104{};bool image_palette_ready104=false;
+     template<class C> void set_image_palette_baseline104(const C& types) {
+@@ -66,7 +67,7 @@ struct Codec {
+     template<class T> void io(unit_id_t<T>& v) {
+         io(v.raw_value);
+         if(reading&&version<=5)legacy_ids.push_back(&v.raw_value);
+-        else check(v.raw_value<=0x7fffffffu&&v.index()<=3400,"Invalid unit reference");
++        else check(v.raw_value<=0x7fffffffu&&v.index()<=10000,"Invalid unit reference");
+     }
+     template<class T> auto io(T& v)->decltype((void)v.raw_value) {io(v.raw_value);}
+     template<class C> void migrate_cache(C& cache) {
+@@ -167,8 +168,18 @@ struct Codec {
+         const auto* extended=eud_pool<T>();const bool installed=extended&&extended->count;
+         const bool replay_capacity159=version>=24&&st.game->remastered_replay159&&
+             st.units_container.allocation_limit==3400&&std::is_same<T,bullet_t>::value&&p.allocation_limit==400;
+-        check(installed?(version>=8&&st.game->eud_enabled95&&p.allocation_limit==L+extended->count)
+-                       :(p.allocation_limit==C||p.allocation_limit==L||replay_capacity159),"Invalid saved object capacity");
++        size_t expected223=0;
++        if constexpr(std::is_same<T,unit_t>::value) expected223=expected_capacity223.units;
++        if constexpr(std::is_same<T,sprite_t>::value) expected223=expected_capacity223.sprites;
++        if constexpr(std::is_same<T,image_t>::value) expected223=expected_capacity223.images;
++        if constexpr(std::is_same<T,order_t>::value) expected223=expected_capacity223.orders;
++        check(p.allocation_limit<=N,"Saved object capacity exceeds maximum");
++        if(!st.game->eud_enabled95 && expected223) {
++            check(p.allocation_limit==expected223,"Saved pool differs from initialized match capacity");
++        } else {
++            check(installed?(version>=8&&st.game->eud_enabled95&&p.allocation_limit==L+extended->count)
++                           :(p.allocation_limit==C||p.allocation_limit==L||replay_capacity159),"Invalid saved object capacity");
++        }
+         size_t n=p.size;io(n);check(n<=p.allocation_limit&&(n%G==0||n==p.allocation_limit),"Invalid saved object allocation");
+         check(!installed||n==p.allocation_limit,"Incomplete saved EUD replacement pool");
+         if(reading)while(p.size<n)p.grow(false);
+@@ -316,7 +327,7 @@ struct Codec {
+     }
+     void io(campaign_ai::region_state112& v) { fields(v.region,v.state,v.flags,v.last_scouted,v.detector); }
+     void io(campaign_ai::assault158& v) {
+-        fields(v.target,v.target_unit,v.last_progress);sequence(v.units,1700);
++        fields(v.target,v.target_unit,v.last_progress);sequence(v.units,10000);
+         check(v.last_progress>=0&&!v.units.empty(),"Invalid saved AI assault");
+     }
+     void io(campaign_ai::supply_watch161& v) {
+@@ -331,7 +342,7 @@ struct Codec {
+         sequence(v.defenders,decltype(st.units_container)::maximum_size);
+         sequence(v.training,decltype(st.units_container)::maximum_size);sequence(v.requests,40);
+     }
+-    void io(campaign_ai::town& v) { fields(v.active,v.campaign,v.supply,v.center,v.builds,v.techs,v.upgrades,v.defence,v.wave,v.limits,v.nuke_rate,v.attackers,v.built,v.trained,v.attacks,v.orders,v.opcodes);if(version>=4)sequence(v.lifts,4);if(version>=6){sequence(v.workers,3400);fields(v.expansion_number,v.pending,v.old_peons);check(v.expansion_number>=0&&v.expansion_number<=255&&v.old_peons>=0&&v.old_peons<=255);}if(version>=9)io(v.defence_floor96);else if(reading)v.defence_floor96=v.defence;if(version>=21)sequence(v.player_needs112,100);else if(reading)v.player_needs112.clear(); }
++    void io(campaign_ai::town& v) { fields(v.active,v.campaign,v.supply,v.center,v.builds,v.techs,v.upgrades,v.defence,v.wave,v.limits,v.nuke_rate,v.attackers,v.built,v.trained,v.attacks,v.orders,v.opcodes);if(version>=4)sequence(v.lifts,4);if(version>=6){sequence(v.workers,10000);fields(v.expansion_number,v.pending,v.old_peons);check(v.expansion_number>=0&&v.expansion_number<=255&&v.old_peons>=0&&v.old_peons<=255);}if(version>=9)io(v.defence_floor96);else if(reading)v.defence_floor96=v.defence;if(version>=21)sequence(v.player_needs112,100);else if(reading)v.player_needs112.clear(); }
+     void io(campaign_ai::thread& v) {
+         fields(v.owner,v.pc,v.wake,v.file,v.calls,v.id,v.pos,v.done);if(version>=6)io(v.town_index);
+         if(version>=20)io(v.kill_state111);else if(reading)v.kill_state111=0;
+@@ -351,7 +362,7 @@ struct Codec {
+             else {auto saved=image;saved.sprite=nullptr;io(saved);}
+         }
+     }
+-    void io(game_load_functions::setup_info_t& v) { fields(v.create_melee_units_for_player,v.victory_condition,v.tournament_mode,v.starting_units,v.resource_type,v.starting_minerals,v.create_no_units);if(version>=6)io(v.extended_unit_limits); }
++    void io(game_load_functions::setup_info_t& v) { fields(v.create_melee_units_for_player,v.victory_condition,v.tournament_mode,v.starting_units,v.resource_type,v.starting_minerals,v.create_no_units);if(version>=6)io(v.extended_unit_limits); if(version>=38){io(v.capacity_options223);check(capacity223::valid(v.capacity_options223),"Invalid saved capacity options");} }
+     void io(replay_saver_state& v) { fields(v.history,v.current_history_frame,v.current_actions_size,v.current_actions_size_index,v.current_actions_size_offset,v.random_seed,v.player_name,v.map_tile_width,v.map_tile_height,v.active_player_count,v.slot_count,v.game_speed,v.game_type,v.tileset,v.game_name,v.map_name,v.setup_info,v.players,v.player_names); if(version>=11)packed_bytes(v.host_name98); }
+     void io(HostState& v) { fields(v.bot_slot,v.bot_enabled,v.bot_frame,v.turns); }
+     void io(unit_t& v) {
+@@ -524,12 +535,12 @@ struct Codec {
+             }
+             if(version>=23) {
+                 for(auto& owner:c->assaults158) {
+-                    const size_t n=count(owner.size(),1700);
++                    const size_t n=count(owner.size(),10000);
+                     if(reading)owner.resize(n);
+                     size_t units=0;
+                     for(auto& assault:owner) {
+                         io(assault);units+=assault.units.size();
+-                        check(units<=1700,"Too many saved AI assault units");
++                        check(units<=10000,"Too many saved AI assault units");
+                     }
+                 }
+             } else if(reading) {
+@@ -539,7 +550,7 @@ struct Codec {
+             }
+             if(version>=25) {
+                 io(c->supply_recovery161);
+-                for(auto& watches:c->supply_watches161)sequence(watches,1700);
++                for(auto& watches:c->supply_watches161)sequence(watches,10000);
+             } else if(reading) {
+                 // Ordinary old saves adopt the current recovery policy, with
+                 // no elapsed stall time invented from an earlier session.
+@@ -621,7 +632,7 @@ struct Codec {
+         }else check(u.observer_view159==-1,"Unexpected observer viewpoint");
+     }
+ };
+-inline uint64_t assets_signature(play_ui& ui,campaign_ui* campaign,uint64_t version=36) {
++inline uint64_t assets_signature(play_ui& ui,campaign_ui* campaign,uint64_t version=38) {
+     auto& g=ui.global_st;uint64_t h=hash(ui.rep_map);h=hash(g.units_dat,h);h=hash(g.weapons_dat,h);h=hash(g.upgrades_dat,h);h=hash(g.techdata_dat,h);
+     h=hash(g.iscript.program_data,h);h=hash(g.tileset_vf4.at(ui.game_st.tileset_index),h);h=hash(g.tileset_cv5.at(ui.game_st.tileset_index),h);
+     // Schema11 exposes the exact imported iscript bytes through the EUD ABI.
+@@ -721,7 +732,7 @@ inline uint64_t assets_signature(play_ui& ui,campaign_ui* campaign,uint64_t vers
+ inline void header(Codec& c,play_ui& ui,campaign_ui* campaign) {
+     uint64_t magic=0x3156415357424f,version=c.version,signature=c.reading?0:assets_signature(ui,campaign,c.version);bool isCampaign=campaign;
+     c.fields(magic,version,signature,isCampaign);
+-    check(magic==0x3156415357424f&&(version>=1&&version<=36),"Unsupported saved game version");
++    check(magic==0x3156415357424f&&(version==38),"Unsupported saved game version");
+     check(version>=8||!ui.game_st.eud_enabled95,"This save predates EUD support; start a new match.");
+     check(version>=7||!ui.game_st.terrain_compat94_used,
+         "This save predates this map's terrain fix; start a new match.");
+@@ -748,7 +759,8 @@ inline void header(Codec& c,play_ui& ui,campaign_ui* campaign) {
+     }
+     unsigned options=version>=22?ui.game_st.match_options113:0;
+     if(version>=22)c.io(options);
+-    check(!(options&~15u)&&options==ui.game_st.match_options113,"This save needs the same Match Options");
++    check(capacity223::valid(options)&&options==ui.game_st.match_options113,"This save needs the same Match Options");
++    c.expected_capacity223={ui.st.units_container.allocation_limit,ui.st.sprites_container.allocation_limit,ui.st.images_container.allocation_limit,ui.st.orders_container.allocation_limit};
+     // This is metadata, not Codec::world(): genuine old world/checksum bytes
+     // stay unchanged. During restore c.st is the isolated candidate, so an
+     // invalid flag or a later validation failure cannot change the live ABI.

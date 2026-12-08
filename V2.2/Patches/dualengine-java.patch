@@ -1,0 +1,1723 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index 7c27cac..55eeff4 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -1,34 +1,34 @@
+-plugins { id 'com.android.application' }
+-// Keep release signing material outside the repository. An ordinary checkout
+-// produces a development-signed APK; the distributed release uses the private key.
+-def releaseKeyPath = System.getenv('STARDROID_KEYSTORE')
+-if (releaseKeyPath) {
+-    ['STARDROID_STORE_PASSWORD', 'STARDROID_KEY_ALIAS', 'STARDROID_KEY_PASSWORD'].each { name ->
+-        if (!System.getenv(name)) throw new GradleException("Set ${name} when STARDROID_KEYSTORE is configured")
+-    }
+-}
+-android {
+-    namespace 'org.openbw.androidtest'
+-    compileSdk 35
+-    buildToolsVersion '35.0.0'
+-    defaultConfig { applicationId 'org.openbw.androidtest'; minSdk 26; targetSdk 35; versionCode 221; versionName '1.9.40' }
+-    buildFeatures { buildConfig true }
+-    signingConfigs {
+-        if (releaseKeyPath) {
+-            releaseKey {
+-                storeFile rootProject.file(releaseKeyPath)
+-                storePassword System.getenv('STARDROID_STORE_PASSWORD')
+-                keyAlias System.getenv('STARDROID_KEY_ALIAS')
+-                keyPassword System.getenv('STARDROID_KEY_PASSWORD')
+-                storeType System.getenv('STARDROID_STORE_TYPE') ?: 'PKCS12'
+-            }
+-        }
+-    }
+-    buildTypes { release { minifyEnabled false; signingConfig releaseKeyPath ? signingConfigs.releaseKey : signingConfigs.debug } }
+-    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+-    sourceSets { main { jniLibs.srcDirs = ['../native-libs']; assets.srcDirs = ['../build-native/apk-assets'] } }
+-    packaging { jniLibs { useLegacyPackaging true } }
+-    lint { abortOnError true }
+-}
+-// Multiplayer uses Android framework Bluetooth and Wi-Fi Direct only.
+-dependencies {}
++plugins { id 'com.android.application' }
++// Keep release signing material outside the repository. An ordinary checkout
++// produces a development-signed APK; the distributed release uses the private key.
++def releaseKeyPath = System.getenv('STARDROID_KEYSTORE')
++if (releaseKeyPath) {
++    ['STARDROID_STORE_PASSWORD', 'STARDROID_KEY_ALIAS', 'STARDROID_KEY_PASSWORD'].each { name ->
++        if (!System.getenv(name)) throw new GradleException("Set ${name} when STARDROID_KEYSTORE is configured")
++    }
++}
++android {
++    namespace 'org.openbw.androidtest'
++    compileSdk 35
++    buildToolsVersion '35.0.0'
++    defaultConfig { applicationId 'org.openbw.androidtest'; minSdk 26; targetSdk 35; versionCode 222; versionName '1.9.40-10K-RC1' }
++    buildFeatures { buildConfig true }
++    signingConfigs {
++        if (releaseKeyPath) {
++            releaseKey {
++                storeFile rootProject.file(releaseKeyPath)
++                storePassword System.getenv('STARDROID_STORE_PASSWORD')
++                keyAlias System.getenv('STARDROID_KEY_ALIAS')
++                keyPassword System.getenv('STARDROID_KEY_PASSWORD')
++                storeType System.getenv('STARDROID_STORE_TYPE') ?: 'PKCS12'
++            }
++        }
++    }
++    buildTypes { release { minifyEnabled false; signingConfig releaseKeyPath ? signingConfigs.releaseKey : signingConfigs.debug } }
++    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
++    sourceSets { main { jniLibs.srcDirs = ['../native-libs']; assets.srcDirs = ['../build-native/apk-assets'] } }
++    packaging { jniLibs { useLegacyPackaging true } }
++    lint { abortOnError true }
++}
++// Multiplayer uses Android framework Bluetooth and Wi-Fi Direct only.
++dependencies {}
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index e791ea8..28d89de 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -1,4 +1,4 @@
+-<?xml version="1.0" encoding="utf-8"?>
++<?xml version='1.0' encoding='utf-8'?>
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.openbw.androidtest" android:versionCode="221" android:versionName="1.9.40">
+     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+     <uses-permission android:name="android.permission.INTERNET" />
+@@ -19,19 +19,19 @@
+     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+     <uses-feature android:name="android.hardware.wifi.direct" android:required="false" />
+     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+-    <application android:label="StarDroid" android:icon="@drawable/ic_launcher"
+-        android:theme="@style/StarDroidTheme" android:allowBackup="false" android:extractNativeLibs="true"
+-        android:hardwareAccelerated="true" android:usesCleartextTraffic="false"
+-        android:enableOnBackInvokedCallback="false" android:supportsRtl="true">
+-        <receiver android:name=".UpdateInstaller198" android:exported="false" />
+-        <activity android:name=".MainActivity" android:exported="true"
+-            android:screenOrientation="sensorLandscape"
+-            android:windowSoftInputMode="adjustNothing"
+-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|smallestScreenSize|uiMode">
++    <application android:label="StarDroid" android:icon="@drawable/ic_launcher" android:theme="@style/StarDroidTheme" android:allowBackup="false" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="false" android:supportsRtl="true" android:name=".EngineApplication223">
++        <receiver android:name=".UpdateInstaller198" android:exported="false" android:process=":launcher" />
++        <activity android:name=".MainActivity" android:exported="false" android:screenOrientation="sensorLandscape" android:windowSoftInputMode="adjustNothing" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|smallestScreenSize|uiMode">
++            </activity>
++        <activity android:name=".SinglePlayerActivity223" android:exported="false" android:screenOrientation="sensorLandscape" android:windowSoftInputMode="adjustNothing" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|smallestScreenSize|uiMode" android:process=":singleplayer">
++            </activity>
++        <activity android:name=".LauncherActivity223" android:exported="true" android:screenOrientation="sensorLandscape" android:process=":launcher">
+             <intent-filter>
+                 <action android:name="android.intent.action.MAIN" />
+                 <category android:name="android.intent.category.LAUNCHER" />
+             </intent-filter>
+         </activity>
++        <activity android:name=".StockEngineGateActivity223" android:exported="false" android:screenOrientation="sensorLandscape" />
++        <activity android:name=".SinglePlayerGateActivity223" android:exported="false" android:screenOrientation="sensorLandscape" android:process=":singleplayer" />
+     </application>
+ </manifest>
+diff --git a/app/src/main/java/org/openbw/androidtest/EngineApplication223.java b/app/src/main/java/org/openbw/androidtest/EngineApplication223.java
+new file mode 100644
+index 0000000..3be744c
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/EngineApplication223.java
+@@ -0,0 +1,87 @@
++package org.openbw.androidtest;
++
++import android.app.Application;
++import android.util.Log;
++import java.io.IOException;
++
++public final class EngineApplication223 extends Application {
++
++    private static final String TAG = "StarDroidSession223";
++
++    private static volatile boolean sessionReady;
++    private static volatile String engineLibrary;
++
++    @Override
++    public void onCreate() {
++        super.onCreate();
++
++        try {
++            if (!EngineProcess223.engine(this)) {
++                Log.i(TAG, "CONTROL PROCESS: " + EngineProcess223.name());
++                return;
++            }
++
++            // Acquire only when an engine Activity is requested.
++
++        } catch (RuntimeException error) {
++            Log.e(TAG, "Process initialization failed", error);
++        }
++    }
++
++    static synchronized boolean tryAcquire(
++            android.content.Context context) {
++
++        if (ready()) {
++            return true;
++        }
++
++        try {
++            if (!EngineProcess223.engine(context)) {
++                return false;
++            }
++
++            engineLibrary = EngineStorage223.library(context);
++            sessionReady = EngineSession223.acquire(context);
++
++            Log.i(
++                TAG,
++                "PID=" + android.os.Process.myPid()
++                + " ENGINE=" + engineLibrary
++                + " SESSION="
++                + (sessionReady ? "ACQUIRED" : "DENIED")
++            );
++
++        } catch (IOException | RuntimeException error) {
++            sessionReady = false;
++            Log.e(TAG, "Engine session acquisition failed", error);
++        }
++
++        return ready();
++    }
++
++    static boolean ready() {
++        return sessionReady && EngineSession223.held();
++    }
++
++    static String library() {
++        requireReady();
++
++        String name = engineLibrary;
++
++        if (!"openbw".equals(name) && !"openbw_sp".equals(name)) {
++            throw new IllegalStateException("Invalid engine library");
++        }
++
++        return name;
++    }
++
++    static void requireReady() {
++        if (!ready()) {
++            throw new IllegalStateException(
++                "Engine session is unavailable"
++            );
++        }
++
++        EngineSession223.requireHeld();
++    }
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/EngineExecutorRegistry223.java b/app/src/main/java/org/openbw/androidtest/EngineExecutorRegistry223.java
+new file mode 100644
+index 0000000..db459bf
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/EngineExecutorRegistry223.java
+@@ -0,0 +1,126 @@
++package org.openbw.androidtest;
++
++import java.io.IOException;
++import java.util.HashSet;
++import java.util.Set;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.TimeUnit;
++
++final class EngineExecutorRegistry223 {
++
++    private static final Set<ExecutorService> executors =
++        new HashSet<>();
++
++    private static boolean closed;
++
++    static synchronized <T extends ExecutorService>
++            T register(T executor) {
++
++        if (executor == null) {
++            throw new IllegalArgumentException(
++                "Executor is null"
++            );
++        }
++
++        if (closed) {
++            executor.shutdown();
++            throw new IllegalStateException(
++                "Executor registry is closed"
++            );
++        }
++
++        prune();
++
++        executors.add(executor);
++
++        return executor;
++    }
++
++    private static void prune() {
++        executors.removeIf(
++            ExecutorService::isTerminated
++        );
++    }
++
++    static synchronized int activeCount() {
++        prune();
++        return executors.size();
++    }
++
++    static synchronized boolean closed() {
++        return closed;
++    }
++
++    static synchronized void close() {
++        closed = true;
++
++        prune();
++
++        for (ExecutorService executor : executors) {
++            executor.shutdown();
++        }
++    }
++
++    static boolean awaitAll(long timeoutMillis)
++            throws IOException {
++
++        if (timeoutMillis <= 0) {
++            throw new IllegalArgumentException(
++                "Invalid executor timeout"
++            );
++        }
++
++        final ExecutorService[] snapshot;
++
++        synchronized (EngineExecutorRegistry223.class) {
++
++            if (!closed) return false;
++
++            prune();
++
++            snapshot = executors.toArray(
++                new ExecutorService[0]
++            );
++        }
++
++        long started = System.nanoTime();
++
++        long budget = TimeUnit.MILLISECONDS.toNanos(
++            timeoutMillis
++        );
++
++        for (ExecutorService executor : snapshot) {
++
++            if (executor.isTerminated()) continue;
++
++            long remaining =
++                budget - (System.nanoTime() - started);
++
++            if (remaining <= 0) return false;
++
++            try {
++                if (!executor.awaitTermination(
++                        remaining,
++                        TimeUnit.NANOSECONDS)) {
++                    return false;
++                }
++
++            } catch (InterruptedException error) {
++
++                Thread.currentThread().interrupt();
++
++                throw new IOException(
++                    "Executor registry wait interrupted",
++                    error
++                );
++            }
++        }
++
++        synchronized (EngineExecutorRegistry223.class) {
++            prune();
++            return closed && executors.isEmpty();
++        }
++    }
++
++    private EngineExecutorRegistry223() {}
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/EngineGateActivity223.java b/app/src/main/java/org/openbw/androidtest/EngineGateActivity223.java
+new file mode 100644
+index 0000000..581ad45
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/EngineGateActivity223.java
+@@ -0,0 +1,70 @@
++package org.openbw.androidtest;
++
++import android.app.Activity;
++import android.app.AlertDialog;
++import android.content.Intent;
++import android.os.Bundle;
++import android.util.Log;
++
++public class EngineGateActivity223 extends Activity {
++
++    private static final String TAG = "StarDroidGate223";
++
++    @Override
++    protected void onCreate(Bundle state) {
++        super.onCreate(state);
++
++        if (!EngineApplication223.tryAcquire(this)) {
++            Log.w(TAG, "SESSION DENIED");
++
++            showUnavailable();
++            return;
++        }
++
++        try {
++            EngineApplication223.requireReady();
++
++            boolean singlePlayer =
++                EngineStorage223.singlePlayer(this);
++
++            String target = singlePlayer
++                ? "SinglePlayerActivity223"
++                : "MainActivity";
++
++            Log.i(
++                TAG,
++                "SESSION ACQUIRED; TARGET=" + target
++            );
++
++            Intent intent = new Intent();
++
++            intent.setClassName(
++                getPackageName(),
++                getPackageName() + "." + target
++            );
++
++            startActivity(intent);
++            finish();
++
++        } catch (RuntimeException error) {
++            Log.e(TAG, "Engine entry failed", error);
++            showUnavailable();
++        }
++    }
++
++    private void showUnavailable() {
++        new AlertDialog.Builder(this)
++            .setTitle("StarDroid")
++            .setMessage(
++                "The engine session is unavailable. "
++                + "Close the active game before "
++                + "starting another engine."
++            )
++            .setCancelable(false)
++            .setPositiveButton(
++                "Close",
++                (dialog, which) -> finish()
++            )
++            .show();
++    }
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/EngineProbeActivity.java b/app/src/main/java/org/openbw/androidtest/EngineProbeActivity.java
+new file mode 100644
+index 0000000..4b44380
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/EngineProbeActivity.java
+@@ -0,0 +1,68 @@
++package org.openbw.androidtest;
++
++import android.app.Activity;
++import android.os.Bundle;
++import android.os.Process;
++import android.util.Log;
++import android.widget.TextView;
++import java.io.BufferedReader;
++import java.io.FileReader;
++
++public final class EngineProbeActivity extends Activity {
++
++    private static final String TAG = "StarDroidEngineProbe";
++
++    @Override
++    protected void onCreate(Bundle state) {
++        super.onCreate(state);
++
++        StringBuilder result = new StringBuilder();
++
++        result.append("PID: ").append(Process.myPid()).append("\n");
++
++        try {
++            System.loadLibrary("openbw_sp");
++
++            result.append("LOAD SP: PASS\n");
++
++            boolean stock = false;
++            boolean sp = false;
++
++            try (BufferedReader reader =
++                    new BufferedReader(new FileReader("/proc/self/maps"))) {
++
++                String line;
++
++                while ((line = reader.readLine()) != null) {
++                    if (line.contains("libopenbw.so")) {
++                        stock = true;
++                    }
++
++                    if (line.contains("libopenbw_sp.so")) {
++                        sp = true;
++                    }
++                }
++            }
++
++            result.append("STOCK MAPPED: ").append(stock).append("\n");
++            result.append("SP MAPPED: ").append(sp).append("\n");
++
++            result.append(!stock && sp
++                ? "PROCESS PROBE: PASS"
++                : "PROCESS PROBE: FAIL");
++
++        } catch (Exception | LinkageError error) {
++            result.append("PROCESS PROBE: FAIL\n");
++            result.append(error.toString());
++        }
++
++        Log.i(TAG, result.toString());
++
++        TextView view = new TextView(this);
++        view.setTextSize(18);
++        view.setPadding(32, 32, 32, 32);
++        view.setText(result.toString());
++
++        setContentView(view);
++    }
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/EngineProcess223.java b/app/src/main/java/org/openbw/androidtest/EngineProcess223.java
+new file mode 100644
+index 0000000..58f8860
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/EngineProcess223.java
+@@ -0,0 +1,90 @@
++package org.openbw.androidtest;
++
++import android.app.Application;
++import android.content.Context;
++import android.os.Build;
++import java.io.FileInputStream;
++import java.io.ByteArrayOutputStream;
++import java.nio.charset.StandardCharsets;
++import java.io.IOException;
++
++final class EngineProcess223 {
++
++    static final String SINGLEPLAYER = ":singleplayer";
++    static final String LAUNCHER = ":launcher";
++
++    static String name() {
++
++        if (Build.VERSION.SDK_INT >= 28) {
++            String value = Application.getProcessName();
++
++            if (value == null || value.isEmpty()) {
++                throw new IllegalStateException(
++                    "Process name unavailable"
++                );
++            }
++
++            return value;
++        }
++
++        try (
++            FileInputStream input =
++                new FileInputStream("/proc/self/cmdline");
++            ByteArrayOutputStream output =
++                new ByteArrayOutputStream()
++        ) {
++            int value;
++
++            while ((value = input.read()) > 0) {
++                if (output.size() >= 4096) {
++                    throw new IOException(
++                        "Invalid process name length"
++                    );
++                }
++
++                output.write(value);
++            }
++
++            String result = new String(
++                output.toByteArray(),
++                StandardCharsets.UTF_8
++            );
++
++            if (result.isEmpty()) {
++                throw new IOException(
++                    "Empty process name"
++                );
++            }
++
++            return result;
++
++        } catch (IOException error) {
++            throw new IllegalStateException(
++                "Cannot identify process",
++                error
++            );
++        }
++    }
++
++    static boolean stock(Context context) {
++        return context.getPackageName().equals(name());
++    }
++
++    static boolean singlePlayer(Context context) {
++        return (
++            context.getPackageName() + SINGLEPLAYER
++        ).equals(name());
++    }
++
++    static boolean launcher(Context context) {
++        return (
++            context.getPackageName() + LAUNCHER
++        ).equals(name());
++    }
++
++    static boolean engine(Context context) {
++        return stock(context) || singlePlayer(context);
++    }
++
++    private EngineProcess223() {}
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/EngineSession223.java b/app/src/main/java/org/openbw/androidtest/EngineSession223.java
+new file mode 100644
+index 0000000..58232ee
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/EngineSession223.java
+@@ -0,0 +1,66 @@
++package org.openbw.androidtest;
++
++import android.content.Context;
++
++import java.io.File;
++import java.io.IOException;
++import java.io.RandomAccessFile;
++import java.nio.channels.FileLock;
++
++final class EngineSession223 {
++
++    private static RandomAccessFile handle;
++    private static FileLock lock;
++
++    static synchronized boolean acquire(Context context)
++        throws IOException {
++
++        if (lock != null && lock.isValid()) {
++            return true;
++        }
++
++        File file = new File(
++            context.getNoBackupFilesDir(),
++            "engine-session223.lock"
++        );
++
++        RandomAccessFile candidate =
++            new RandomAccessFile(file, "rw");
++
++        boolean accepted = false;
++
++        try {
++            FileLock acquired =
++                candidate.getChannel().tryLock();
++
++            if (acquired == null) {
++                return false;
++            }
++
++            handle = candidate;
++            lock = acquired;
++            accepted = true;
++
++            return true;
++
++        } finally {
++            if (!accepted) {
++                candidate.close();
++            }
++        }
++    }
++
++    static synchronized boolean held() {
++        return lock != null && lock.isValid();
++    }
++
++    static synchronized void requireHeld() {
++        if (!held()) {
++            throw new IllegalStateException(
++                "Engine session lock is not held"
++            );
++        }
++    }
++
++    private EngineSession223() {}
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/EngineShutdownCoordinator223.java b/app/src/main/java/org/openbw/androidtest/EngineShutdownCoordinator223.java
+new file mode 100644
+index 0000000..ecf7683
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/EngineShutdownCoordinator223.java
+@@ -0,0 +1,75 @@
++package org.openbw.androidtest;
++
++import java.io.IOException;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.TimeUnit;
++
++final class EngineShutdownCoordinator223 {
++
++    interface Worker {
++        boolean await(long timeoutMillis)
++            throws IOException;
++    }
++
++    static boolean await(
++            Worker worker,
++            ExecutorService io,
++            long timeoutMillis)
++            throws IOException {
++
++        if (timeoutMillis <= 0) {
++            throw new IllegalArgumentException(
++                "Invalid shutdown timeout"
++            );
++        }
++
++        if (!GameDataOperation.shuttingDown223()) {
++            return false;
++        }
++
++        if (io == null || !io.isShutdown()) {
++            return false;
++        }
++
++        long budget = TimeUnit.MILLISECONDS.toNanos(
++            timeoutMillis
++        );
++
++        long started = System.nanoTime();
++
++        if (worker != null) {
++            if (!worker.await(timeoutMillis)) {
++                return false;
++            }
++        }
++
++        long remaining =
++            budget - (System.nanoTime() - started);
++
++        if (remaining <= 0) {
++            return false;
++        }
++
++        try {
++            if (!io.awaitTermination(
++                    remaining,
++                    TimeUnit.NANOSECONDS)) {
++                return false;
++            }
++
++        } catch (InterruptedException error) {
++            Thread.currentThread().interrupt();
++
++            throw new IOException(
++                "Shutdown coordination interrupted",
++                error
++            );
++        }
++
++        return io.isTerminated()
++            && !GameDataOperation.busy()
++            && GameDataOperation.shuttingDown223();
++    }
++
++    private EngineShutdownCoordinator223() {}
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/EngineStorage223.java b/app/src/main/java/org/openbw/androidtest/EngineStorage223.java
+new file mode 100644
+index 0000000..717b98f
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/EngineStorage223.java
+@@ -0,0 +1,97 @@
++package org.openbw.androidtest;
++
++import android.content.Context;
++
++import java.io.File;
++import java.io.IOException;
++
++final class EngineStorage223 {
++
++    static final String SP_SUFFIX = ":singleplayer";
++
++    static boolean singlePlayer(Context context) {
++        if (EngineProcess223.singlePlayer(context)) {
++            return true;
++        }
++
++        if (EngineProcess223.stock(context)) {
++            return false;
++        }
++
++        throw new IllegalStateException(
++            "Unknown engine process: " + EngineProcess223.name()
++        );
++    }
++
++    private static File directory(File parent, String name) {
++        File result = new File(parent, name);
++
++        try {
++            if (!result.getCanonicalFile().equals(
++                    new File(parent.getCanonicalFile(), name))) {
++                throw new IOException("Invalid engine directory");
++            }
++
++            if (!result.isDirectory() &&
++                !result.mkdirs() &&
++                !result.isDirectory()) {
++                throw new IOException("Cannot create directory");
++            }
++
++            return result;
++
++        } catch (IOException error) {
++            throw new IllegalStateException(
++                "Engine storage unavailable: " + result, error
++            );
++        }
++    }
++
++    static File playerFiles(Context context) {
++        File root = context.getFilesDir();
++
++        return singlePlayer(context)
++            ? context.getDir("singleplayer223", Context.MODE_PRIVATE)
++            : root;
++    }
++
++    static File cache(Context context) {
++        File root = context.getCacheDir();
++
++        return singlePlayer(context)
++            ? directory(root, "singleplayer223")
++            : root;
++    }
++
++    static File engineCache(Context context) {
++
++        if (!singlePlayer(context)) {
++            return NativeCache.engineDirectory(
++                GameDataStorage.root(context),
++                context.getFilesDir(),
++                context.getCacheDir()
++            );
++        }
++
++        return directory(cache(context), "native-mpq");
++    }
++
++    static String preferences(Context context, String name) {
++
++        if (GameDataStorage.PREFS.equals(name)) {
++            return name;
++        }
++
++        return singlePlayer(context)
++            ? name + "-sp223"
++            : name;
++    }
++
++    static String library(Context context) {
++        return singlePlayer(context)
++            ? "openbw_sp"
++            : "openbw";
++    }
++
++    private EngineStorage223() {}
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/EngineWorkerRegistry223.java b/app/src/main/java/org/openbw/androidtest/EngineWorkerRegistry223.java
+new file mode 100644
+index 0000000..d73a29d
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/EngineWorkerRegistry223.java
+@@ -0,0 +1,140 @@
++package org.openbw.androidtest;
++
++import java.io.IOException;
++import java.util.HashSet;
++import java.util.Set;
++import java.util.concurrent.TimeUnit;
++
++final class EngineWorkerRegistry223 {
++
++    private static final Set<Thread> workers =
++        new HashSet<>();
++
++    private static boolean closed;
++
++    static synchronized void start(Thread worker) {
++
++        if (worker == null) {
++            throw new IllegalArgumentException(
++                "Worker is null"
++            );
++        }
++
++        if (closed) {
++            throw new IllegalStateException(
++                "Engine worker registry is closed"
++            );
++        }
++
++        prune();
++
++        if (worker.getState() != Thread.State.NEW) {
++            throw new IllegalStateException(
++                "Worker already started"
++            );
++        }
++
++        if (!workers.add(worker)) {
++            throw new IllegalStateException(
++                "Worker already registered"
++            );
++        }
++
++        try {
++            worker.start();
++
++        } catch (RuntimeException | Error error) {
++            workers.remove(worker);
++            throw error;
++        }
++    }
++
++    private static void prune() {
++        workers.removeIf(
++            worker ->
++                worker.getState() ==
++                Thread.State.TERMINATED
++        );
++    }
++
++    static synchronized int activeCount() {
++        prune();
++        return workers.size();
++    }
++
++    static synchronized void close() {
++        closed = true;
++    }
++
++    static synchronized boolean closed() {
++        return closed;
++    }
++
++    static boolean awaitAll(long timeoutMillis)
++            throws IOException {
++
++        if (timeoutMillis <= 0) {
++            throw new IllegalArgumentException(
++                "Invalid worker timeout"
++            );
++        }
++
++        final Thread[] snapshot;
++
++        synchronized (EngineWorkerRegistry223.class) {
++
++            if (!closed) return false;
++
++            prune();
++
++            snapshot = workers.toArray(new Thread[0]);
++        }
++
++        long started = System.nanoTime();
++
++        long budget = TimeUnit.MILLISECONDS.toNanos(
++            timeoutMillis
++        );
++
++        for (Thread worker : snapshot) {
++
++            if (worker == Thread.currentThread()) {
++                throw new IllegalStateException(
++                    "Worker cannot join itself"
++                );
++            }
++
++            while (worker.isAlive()) {
++
++                long remaining =
++                    budget - (System.nanoTime() - started);
++
++                if (remaining <= 0) return false;
++
++                long millis = Math.max(
++                    1,
++                    TimeUnit.NANOSECONDS.toMillis(remaining)
++                );
++
++                try {
++                    worker.join(millis);
++
++                } catch (InterruptedException error) {
++                    Thread.currentThread().interrupt();
++
++                    throw new IOException(
++                        "Worker registry wait interrupted",
++                        error
++                    );
++                }
++            }
++        }
++
++        synchronized (EngineWorkerRegistry223.class) {
++            prune();
++            return closed && workers.isEmpty();
++        }
++    }
++
++    private EngineWorkerRegistry223() {}
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/GameDataOperation.java b/app/src/main/java/org/openbw/androidtest/GameDataOperation.java
+index 29f13ad..6b3c8c4 100644
+--- a/app/src/main/java/org/openbw/androidtest/GameDataOperation.java
++++ b/app/src/main/java/org/openbw/androidtest/GameDataOperation.java
+@@ -8,9 +8,24 @@ final class GameDataOperation {
+     private Lease(String kind) {this.kind=kind;message=kind;}
+   }
+   private static Lease current;
++  private static boolean shuttingDown223;
++
++  static synchronized boolean beginShutdown223() {
++    if (current != null || shuttingDown223) return false;
++    shuttingDown223 = true;
++    return true;
++  }
++
++  static synchronized void cancelShutdown223() {
++    shuttingDown223 = false;
++  }
++
++  static synchronized boolean shuttingDown223() {
++    return shuttingDown223;
++  }
+   private static String result="";
+   static synchronized Lease begin(String kind) {
+-    if(current!=null)return null;
++    if(current!=null || shuttingDown223)return null;
+     current=new Lease(kind);return current;
+   }
+   static synchronized boolean busy(){return current!=null;}
+diff --git a/app/src/main/java/org/openbw/androidtest/LauncherActivity223.java b/app/src/main/java/org/openbw/androidtest/LauncherActivity223.java
+new file mode 100644
+index 0000000..356c5c1
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/LauncherActivity223.java
+@@ -0,0 +1,104 @@
++package org.openbw.androidtest;
++
++import android.app.Activity;
++import android.content.Intent;
++import android.os.Bundle;
++import android.graphics.Color;
++import android.view.Gravity;
++import android.widget.Button;
++import android.widget.LinearLayout;
++import android.widget.TextView;
++import android.widget.Toast;
++
++public final class LauncherActivity223 extends Activity {
++
++    @Override
++    protected void onCreate(Bundle state) {
++        super.onCreate(state);
++
++        if (!EngineProcess223.launcher(this)) {
++            finish();
++            return;
++        }
++
++        LinearLayout root = new LinearLayout(this);
++
++        root.setOrientation(LinearLayout.VERTICAL);
++        root.setGravity(Gravity.CENTER);
++        root.setBackgroundColor(Color.rgb(12, 19, 27));
++        root.setPadding(dp(24), dp(24), dp(24), dp(24));
++
++        TextView title = new TextView(this);
++        title.setText("STARDROID");
++        title.setTextSize(32);
++        title.setTextColor(Color.rgb(185, 215, 239));
++        title.setGravity(Gravity.CENTER);
++
++        root.addView(title);
++
++        TextView subtitle = new TextView(this);
++        subtitle.setText("DUAL ENGINE EDITION");
++        subtitle.setTextSize(14);
++        subtitle.setTextColor(Color.LTGRAY);
++        subtitle.setGravity(Gravity.CENTER);
++        subtitle.setPadding(0, 0, 0, dp(24));
++
++        root.addView(subtitle);
++
++        addMode(
++            root,
++            "ORIGINAL MODE",
++            StockEngineGateActivity223.class
++        );
++
++        addMode(
++            root,
++            "EXTENDED SINGLEPLAYER",
++            SinglePlayerGateActivity223.class
++        );
++
++        setContentView(root);
++    }
++
++    private int dp(int value) {
++        return Math.round(
++            value * getResources().getDisplayMetrics().density
++        );
++    }
++
++    private void addMode(
++            LinearLayout root,
++            String label,
++            Class<? extends Activity> target) {
++
++        Button button = new Button(this);
++
++        button.setText(label);
++        button.setTextSize(16);
++        button.setAllCaps(false);
++
++        LinearLayout.LayoutParams params =
++            new LinearLayout.LayoutParams(
++                LinearLayout.LayoutParams.MATCH_PARENT,
++                dp(64)
++            );
++
++        params.setMargins(0, dp(6), 0, dp(6));
++
++        root.addView(button, params);
++
++        button.setOnClickListener(view -> {
++            try {
++                Intent intent = new Intent(this, target);
++                startActivity(intent);
++
++            } catch (RuntimeException error) {
++                Toast.makeText(
++                    this,
++                    "Unable to open engine",
++                    Toast.LENGTH_LONG
++                ).show();
++            }
++        });
++    }
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/MainActivity.java b/app/src/main/java/org/openbw/androidtest/MainActivity.java
+index abffa87..ba8d405 100644
+--- a/app/src/main/java/org/openbw/androidtest/MainActivity.java
++++ b/app/src/main/java/org/openbw/androidtest/MainActivity.java
+@@ -42,7 +42,8 @@ import java.util.concurrent.ExecutorService;
+ import java.util.concurrent.Executors;
+ 
+ /** Offline Android host with a native C++ game engine and Android rendering. */
+-public final class MainActivity extends Activity {
++public class MainActivity extends Activity {
++  private boolean engineEntryDenied223;
+   private static final String[] MPQS = {"STARDAT.MPQ", "BROODAT.MPQ", "patch_rt.mpq"};
+   private static final int PICK_DATA = 10, PICK_MAP = 11, PICK_REPLAY = 12, IMPORT_REPLAY = 13, PICK_HD2_SPRITES = 14, PICK_REMASTERED_FOLDER = 15, IMPORT_PROFILE151 = 16, EXPORT_PROFILE151 = 17;
+   private static volatile boolean remasteredImportActive, remasteredCancelRequested;
+@@ -59,6 +60,10 @@ public final class MainActivity extends Activity {
+     nearbyPermissionRequest=owner;requestPermissions(permissions,47);
+   }
+   @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] grants) {
++    if (engineEntryDenied223) {
++      super.onRequestPermissionsResult(request,permissions,grants);
++      return;
++    }
+     super.onRequestPermissionsResult(request,permissions,grants);
+     if(request!=47)return;NativeNearby owner=nearbyPermissionRequest;nearbyPermissionRequest=null;
+     // Nearby rechecks the full permission set, including grants held before
+@@ -139,6 +144,23 @@ public final class MainActivity extends Activity {
+   public void onCreate(Bundle state) {
+     long setup = launchTiming205.now();
+     super.onCreate(state);
++
++    if (!EngineApplication223.tryAcquire(this)) {
++      engineEntryDenied223 = true;
++      android.util.Log.w(
++          "StarDroidSession223",
++          "MainActivity entry denied"
++      );
++      android.widget.Toast.makeText(
++          this,
++          "Engine session unavailable",
++          android.widget.Toast.LENGTH_LONG
++      ).show();
++      finish();
++      return;
++    }
++
++    EngineApplication223.requireReady();
+     root = new FrameLayout(this);
+     root.setBackgroundColor(0xff0c131b);
+     root.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+@@ -257,7 +279,7 @@ public final class MainActivity extends Activity {
+               AppDiagnostics.install(this);
+             }
+             try (LaunchTiming205.Span span = LaunchTiming205.span("Recovery", "Initialize session caches")) {
+-              NativeCache.beginSession(getCacheDir());
++              NativeCache.beginSession(EngineStorage223.cache(this));
+             }
+             try (LaunchTiming205.Span span = LaunchTiming205.span("Recovery", "Clean legacy import staging")) {
+               reclaimColdImport210();
+@@ -290,7 +312,7 @@ public final class MainActivity extends Activity {
+                 }
+                 LaunchTiming205.note("Graphics", generation == null ? "No imported HD generation" : "Imported HD generation present");
+                 try (LaunchTiming205.Span span = LaunchTiming205.span("Language inventory", "Verify available languages")) {
+-                  launchLanguages204 = GameLocales149.inspectForMenu210(gameDataDir(), generation, getCacheDir());
++                  launchLanguages204 = GameLocales149.inspectForMenu210(gameDataDir(), generation, EngineStorage223.cache(this));
+                 }
+               } else LaunchTiming205.note("Language inventory", "Launch verification skipped (App Options or missing current import)");
+               try (LaunchTiming205.Span span = LaunchTiming205.span("Language text", "Apply Activity language choices")) {
+@@ -300,7 +322,7 @@ public final class MainActivity extends Activity {
+             launchTiming205.mark("Language selection ready");
+             try (LaunchTiming205.Span span = LaunchTiming205.span("Recovery", "Clear old session preferences")) {
+               for (String old : new String[]{"menu-health","menu-diagnostics","import-report"})
+-                getSharedPreferences(old,0).edit().clear().apply();
++                getSharedPreferences(EngineStorage223.preferences(this,old),0).edit().clear().apply();
+             }
+           } catch (Exception | OutOfMemoryError | LinkageError problem) {
+             dataRecoveryIssue="Could not prepare game data: "+problem.getMessage();
+@@ -391,7 +413,7 @@ public final class MainActivity extends Activity {
+   File gameDataDir() { return GameDataStorage.root(this); }
+ 
+   File engineCacheDirectory210() {
+-    return NativeCache.engineDirectory(gameDataDir(), getFilesDir(), getCacheDir());
++    return EngineStorage223.engineCache(this);
+   }
+ 
+   // Only a cold process can establish that an old renderer has released its graphics generation.
+@@ -404,7 +426,7 @@ public final class MainActivity extends Activity {
+       File data = gameDataDir();
+       File graphics = GraphicsStorage207.destination(data);
+       File work = GraphicsStorage207.workRoot(data, getFilesDir(), getNoBackupFilesDir());
+-      ImportRecovery210.run(data, graphics, work, getCacheDir(), engineCacheDirectory210());
++      ImportRecovery210.run(data, graphics, work, getCacheDir(), NativeCache.engineDirectory(data,getFilesDir(),getCacheDir()));
+     }
+   }
+ 
+@@ -418,7 +440,7 @@ public final class MainActivity extends Activity {
+     if(GameDataOperation.busy())return;
+     try {
+       try (LaunchTiming205.Span span = LaunchTiming205.span("Recovery", "Recover player backups")) {
+-        ProfileBackup151.recover(getFilesDir(),profilePreferences151());
++        ProfileBackup151.recover(EngineStorage223.playerFiles(this),profilePreferences151());
+       }
+       try (LaunchTiming205.Span span = LaunchTiming205.span("Recovery", "Recover imported game data")) {
+         if(GameDataStorage.available(this))GameContentImport.recover(gameDataDir());
+@@ -825,7 +847,7 @@ public final class MainActivity extends Activity {
+     io.execute(() -> {
+       try {
+         GameLocales149.Selection languages =
+-            GameLocales149.refreshCampaignVoices207(directory, generation, getCacheDir());
++            GameLocales149.refreshCampaignVoices207(directory, generation, EngineStorage223.cache(this));
+         runOnUiThread(() -> {
+           if (!busy() && !isDestroyed() && request == languageCheck150) checked.accept(languages);
+         });
+@@ -1284,7 +1306,7 @@ public final class MainActivity extends Activity {
+         GraphicsStorage207.destination(gameDataDir()), hd2SpriteRoot(), source, extractor,
+         directory -> NativeBridge.validateHd2Sprites(directory.getAbsolutePath()), progress, content);
+     try {
+-      GameLocales149.inspectForMenu210(gameDataDir(), Hd2SpritePack.current(hd2SpriteRoot()), getCacheDir());
++      GameLocales149.inspectForMenu210(gameDataDir(), Hd2SpritePack.current(hd2SpriteRoot()), EngineStorage223.cache(this));
+     } catch (RuntimeException | OutOfMemoryError optionalLanguageCache) {
+       // The installation has committed. Opening the language picker can rebuild this inventory.
+     }
+@@ -1544,13 +1566,13 @@ public final class MainActivity extends Activity {
+         if(importingProfile) {
+           try(InputStream in=getContentResolver().openInputStream(uri)) {
+             if(in==null)throw new IOException("Cannot open backup");
+-            ProfileBackup151.importArchive(getFilesDir(),preferences,in);
++            ProfileBackup151.importArchive(EngineStorage223.playerFiles(this),preferences,in);
+           }
+           message="Player IDs, statistics, campaign progress and saved games imported.";
+         } else {
+           try(java.io.OutputStream out=getContentResolver().openOutputStream(uri,"wt")) {
+             if(out==null)throw new IOException("Cannot open backup destination");
+-            ProfileBackup151.exportArchive(getFilesDir(),preferences,out);
++            ProfileBackup151.exportArchive(EngineStorage223.playerFiles(this),preferences,out);
+           }
+           message="Player backup exported.";
+         }
+@@ -1588,6 +1610,10 @@ public final class MainActivity extends Activity {
+ 
+   @Override
+   protected void onActivityResult(int request, int result, Intent data) {
++    if (engineEntryDenied223) {
++      super.onActivityResult(request, result, data);
++      return;
++    }
+     super.onActivityResult(request, result, data);
+     if(!launchDataReady199 || !launchRouted199){launchResults199.add(()->handleActivityResult199(request,result,data));return;}
+     handleActivityResult199(request,result,data);
+@@ -1633,7 +1659,7 @@ public final class MainActivity extends Activity {
+       io.execute(()->{
+         String message="Replay import interrupted.";
+         try {
+-          message=NativeReplayImport.run(ImportDocuments.sources(getContentResolver(),uris),archiveWork170(),getFilesDir(),
++          message=NativeReplayImport.run(ImportDocuments.sources(getContentResolver(),uris),archiveWork170(),EngineStorage223.playerFiles(this),
+               bytes->NativeBridge.replayInfo(bytes),archiveProgress(lease,replayView)).message();
+         } catch(RuntimeException error) {message="Replay import failed: "+error.getMessage();}
+         catch(OutOfMemoryError error) {message="Not enough memory to import replays. Close other apps and try again.";}
+@@ -1846,7 +1872,7 @@ public final class MainActivity extends Activity {
+     io.execute(()->{String result;try{
+       String[] header=GameLanguage.decode(NativeBridge.replayInfo(bytes)).split("\\n")[0].split("\\t",-1);
+       String label=header.length>3?header[3]:"Replay";
+-      new NativeReplays(getFilesDir()).save(bytes,label+" "+new java.text.SimpleDateFormat("yyyy-MM-dd HH-mm",Locale.ROOT).format(new java.util.Date()));
++      new NativeReplays(EngineStorage223.playerFiles(this)).save(bytes,label+" "+new java.text.SimpleDateFormat("yyyy-MM-dd HH-mm",Locale.ROOT).format(new java.util.Date()));
+       result="Replay saved";
+     }catch(Exception e){result="Replay could not be saved: "+e.getMessage();}
+     final String notice=result;if(resultView!=null)resultView.replayRecorded(request,notice);
+@@ -1969,6 +1995,7 @@ public final class MainActivity extends Activity {
+ 
+   @Override
+   public void onBackPressed() {
++    if(engineEntryDenied223){super.onBackPressed();return;}
+     if(launchTitle199!=null){super.onBackPressed();return;}
+     if (!optionsVisible && game != null) game.back();
+     else if (!busy()) {
+@@ -2002,6 +2029,10 @@ public final class MainActivity extends Activity {
+ 
+   @Override
+   public void onWindowFocusChanged(boolean focus) {
++    if (engineEntryDenied223) {
++      super.onWindowFocusChanged(focus);
++      return;
++    }
+     super.onWindowFocusChanged(focus);
+     if (focus) fullscreen();
+     else resetPhysicalInput();
+@@ -2009,6 +2040,10 @@ public final class MainActivity extends Activity {
+ 
+   @Override
+   protected void onPause() {
++    if (engineEntryDenied223) {
++      super.onPause();
++      return;
++    }
+     activityResumed = false;
+     if(launchTitle199!=null)launchTitle199.foreground202(false);
+     launchMusic201.foreground(false);
+@@ -2021,6 +2056,10 @@ public final class MainActivity extends Activity {
+ 
+   @Override
+   protected void onResume() {
++    if (engineEntryDenied223) {
++      super.onResume();
++      return;
++    }
+     super.onResume();
+     activityResumed = true;
+     if(launchTitle199!=null)launchTitle199.foreground202(true);
+@@ -2041,6 +2080,10 @@ public final class MainActivity extends Activity {
+   }
+ 
+   @Override protected void onSaveInstanceState(Bundle state) {
++    if (engineEntryDenied223) {
++      super.onSaveInstanceState(state);
++      return;
++    }
+     state.putBoolean("launch-consumed199",launchTitle199==null || skipLaunchTap199);
+     state.putBoolean("launch-options199",optionsVisible);
+     rememberOptionsPosition();
+@@ -2052,6 +2095,11 @@ public final class MainActivity extends Activity {
+ 
+   @Override
+   protected void onDestroy() {
++    if (engineEntryDenied223) {
++      io.shutdown();
++      super.onDestroy();
++      return;
++    }
+     launchClosed199=true;
+     launchMusic201.close();
+     launchResults199.clear();
+@@ -2069,6 +2117,10 @@ public final class MainActivity extends Activity {
+ 
+   @Override
+   public void onTrimMemory(int level) {
++    if (engineEntryDenied223) {
++      super.onTrimMemory(level);
++      return;
++    }
+     AppDiagnostics.memoryPressure(level);
+     if (game != null && level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW)
+       game.trimGraphicsMemory133();
+@@ -2077,6 +2129,10 @@ public final class MainActivity extends Activity {
+ 
+   @Override
+   public void onLowMemory() {
++    if (engineEntryDenied223) {
++      super.onLowMemory();
++      return;
++    }
+     AppDiagnostics.memoryPressure(android.content.ComponentCallbacks2.TRIM_MEMORY_COMPLETE);
+     if (game != null) game.trimGraphicsMemory133();
+     super.onLowMemory();
+diff --git a/app/src/main/java/org/openbw/androidtest/MatchSetup.java b/app/src/main/java/org/openbw/androidtest/MatchSetup.java
+index 7bb4e02..d3c1ef2 100644
+--- a/app/src/main/java/org/openbw/androidtest/MatchSetup.java
++++ b/app/src/main/java/org/openbw/androidtest/MatchSetup.java
+@@ -8,9 +8,9 @@ import org.json.*;
+ final class MatchSetup {
+   static final int COLOR_COUNT=12;
+   static final int EXPANDED_LARVA_SELECTION113=1, SINGLE_LARVA_MORPH113=2,
+-      AUTO_HARVEST113=4, SMART_CAST113=8, MATCH_OPTIONS_MASK113=15;
++      AUTO_HARVEST113=4, SMART_CAST113=8, SUPPLY_400=16, MATCH_OPTIONS_MASK113=255;
+   int matchOptions113=0; // Immutable match rules, never campaign/device controls.
+-  static boolean validMatchOptions113(int options){return options>=0&&(options&~MATCH_OPTIONS_MASK113)==0;}
++  static boolean validMatchOptions113(int options){return options>=0&&(options&~(EngineProcess223.name().endsWith(":singleplayer")?MATCH_OPTIONS_MASK113:15))==0&&(options&224)<=128;}
+   boolean matchOption113(int option){return (matchOptions113&option)!=0;}
+   static int migrateLarvaPreferences113(boolean originalSelection,boolean singleMorph){
+     return (originalSelection?0:EXPANDED_LARVA_SELECTION113)|(singleMorph?SINGLE_LARVA_MORPH113:0);
+@@ -188,7 +188,7 @@ final class MatchSetup {
+       Object raw=j.get("matchOptions113");
+       if(!(raw instanceof Number))throw new IOException("Invalid match options.");
+       double value=((Number)raw).doubleValue();
+-      if(!Double.isFinite(value)||value!=Math.floor(value)||value<0||value>MATCH_OPTIONS_MASK113)throw new IOException("Invalid match options.");
++      if(!Double.isFinite(value)||value!=Math.floor(value)||value<0||value>MATCH_OPTIONS_MASK113||!validMatchOptions113((int)value))throw new IOException("Invalid match options.");
+       s.matchOptions113=(int)value;
+     }
+     s.teamGame=j.optBoolean("teamGame",false);s.heroMode=j.optBoolean("heroMode",false);s.useMapSettings=j.optBoolean("ums",false);
+diff --git a/app/src/main/java/org/openbw/androidtest/NativeArchive.java b/app/src/main/java/org/openbw/androidtest/NativeArchive.java
+index eba1732..76aeea7 100644
+--- a/app/src/main/java/org/openbw/androidtest/NativeArchive.java
++++ b/app/src/main/java/org/openbw/androidtest/NativeArchive.java
+@@ -4,7 +4,10 @@ import java.io.IOException;
+ 
+ /** Offline RAR decoder, independent of the game engine. Writes only to a fresh private stage. */
+ final class NativeArchive {
+-    static { System.loadLibrary("stardroid_archive"); }
++    static {
++        EngineApplication223.requireReady();
++        System.loadLibrary("stardroid_archive");
++    }
+     interface Callback {
+         /** Select output files; all archive entries are still checked for safety and integrity. */
+         boolean accept(String relativeName, long size) throws IOException;
+diff --git a/app/src/main/java/org/openbw/androidtest/NativeBridge.java b/app/src/main/java/org/openbw/androidtest/NativeBridge.java
+index f5def21..42e2cfa 100644
+--- a/app/src/main/java/org/openbw/androidtest/NativeBridge.java
++++ b/app/src/main/java/org/openbw/androidtest/NativeBridge.java
+@@ -5,7 +5,8 @@ import android.graphics.Bitmap;
+ /** JNI only. There is no JavaScript or WebView in the native application. */
+ final class NativeBridge {
+   static {
+-    System.loadLibrary("openbw");
++    EngineApplication223.requireReady();
++    System.loadLibrary(EngineApplication223.library());
+   }
+ 
+   static native void open(int slot, String path);
+diff --git a/app/src/main/java/org/openbw/androidtest/NativePreferences.java b/app/src/main/java/org/openbw/androidtest/NativePreferences.java
+index 775eb10..deb6f41 100644
+--- a/app/src/main/java/org/openbw/androidtest/NativePreferences.java
++++ b/app/src/main/java/org/openbw/androidtest/NativePreferences.java
+@@ -10,7 +10,7 @@ final class NativePreferences implements SharedPreferences {
+   private final SharedPreferences stored;
+ 
+   static NativePreferences open(Context context) {
+-    return new NativePreferences(context.getSharedPreferences("native-settings", 0));
++    return new NativePreferences(context.getSharedPreferences(EngineStorage223.preferences(context, "native-settings"), 0));
+   }
+ 
+   NativePreferences(SharedPreferences stored) { this.stored = stored; }
+diff --git a/app/src/main/java/org/openbw/androidtest/NativeSurface.java b/app/src/main/java/org/openbw/androidtest/NativeSurface.java
+index 8f82c95..4d04431 100644
+--- a/app/src/main/java/org/openbw/androidtest/NativeSurface.java
++++ b/app/src/main/java/org/openbw/androidtest/NativeSurface.java
+@@ -15,7 +15,7 @@ import org.json.*;
+ final class NativeSurface extends SurfaceView
+     implements SurfaceHolder.Callback, Choreographer.FrameCallback {
+   private final MainActivity activity;
+-  private final File files, gameFiles, cache, archiveCache210;
++  private final File files, playerFiles223, gameFiles, cache, archiveCache210;
+   private final SharedPreferences prefs;
+   private String activeHd2Directory;
+   private String preparedHd2Directory = "";
+@@ -319,9 +319,10 @@ final class NativeSurface extends SurfaceView
+     launchCover199=launchFramePending199=initialLaunch;
+     activity = a;
+     files = a.getFilesDir();
++    playerFiles223 = EngineStorage223.playerFiles(a);
+     gameFiles = a.gameDataDir();
+-    replays = new NativeReplays(files);
+-    cache = new File(a.getCacheDir(), "native-mpq");
++    replays = new NativeReplays(playerFiles223);
++    cache = new File(EngineStorage223.cache(a), "native-mpq");
+     archiveCache210 = a.engineCacheDirectory210();
+     prefs = NativePreferences.open(a);
+     rendererMode = RendererSettings.read(prefs);
+@@ -381,7 +382,7 @@ final class NativeSurface extends SurfaceView
+             "StarDroid native renderer",
+             8L * 1024 * 1024);
+     if (initialLaunch) rendererDispatch206 = LaunchTiming205.begin("Renderer", "Dispatch worker and acquire engine lock");
+-    worker.start();
++    EngineWorkerRegistry223.start(worker);
+     Choreographer.getInstance().postFrameCallback(this);
+   }
+ 
+@@ -973,6 +974,44 @@ final class NativeSurface extends SurfaceView
+     catch(InterruptedException e){Thread.currentThread().interrupt();throw new java.io.IOException("Game shutdown interrupted.",e);}
+   }
+ 
++  boolean awaitShutdown223(long timeoutMillis)
++      throws java.io.IOException {
++
++    if (timeoutMillis <= 0) {
++      throw new IllegalArgumentException("Invalid shutdown timeout");
++    }
++
++    if (android.os.Looper.myLooper() ==
++        android.os.Looper.getMainLooper()) {
++      throw new IllegalStateException(
++          "Cannot wait for engine shutdown on UI thread"
++      );
++    }
++
++    final Thread target = worker;
++
++    if (target == null) return true;
++
++    if (target == Thread.currentThread()) {
++      throw new IllegalStateException(
++          "Engine worker cannot join itself"
++      );
++    }
++
++    try {
++      target.join(timeoutMillis);
++      return !target.isAlive();
++
++    } catch (InterruptedException error) {
++      Thread.currentThread().interrupt();
++
++      throw new java.io.IOException(
++          "Engine shutdown wait interrupted",
++          error
++      );
++    }
++  }
++
+   private JSONObject coreDataSnapshot139;
+   private boolean coreDataScanned139;
+   private volatile String coreDataReport139 = "Core game-file fingerprints: open diagnostics from the menu or connect to a game.\n";
+@@ -1356,7 +1395,7 @@ final class NativeSurface extends SurfaceView
+       File generation149=Hd2SpritePack.current(activity.hd2SpriteRoot());
+       if (!activity.consumeLaunchLanguages204(gameFiles,generation149)) {
+         LaunchTiming205.note("Archives", "Renderer refreshed language availability");
+-        if (launchFramePending199) GameLocales149.inspectForMenu210(gameFiles,generation149,activity.getCacheDir());
++        if (launchFramePending199) GameLocales149.inspectForMenu210(gameFiles,generation149,EngineStorage223.cache(activity));
+         else GameLocales149.inspectFresh150(gameFiles,generation149);
+       } else LaunchTiming205.note("Archives", "Renderer reused verified language availability");
+       languages149=GameLocales149.configure(gameFiles,generation149,textPreference149,mediaPreference149);
+@@ -3140,6 +3179,7 @@ final class NativeSurface extends SurfaceView
+   private float menuHoverX=-1,menuHoverY=-1;
+ 
+   private void openMultiplayer114() {
++    if(EngineStorage223.singlePlayer(activity)) {hint="Multiplayer requires Original Mode";modal="map-error";return;}
+     registryForMultiplayer=true;
+     modal="multiplayer-choose";
+   }
+@@ -3765,6 +3805,7 @@ final class NativeSurface extends SurfaceView
+   }
+ 
+   private void showNearby() {
++    if(EngineStorage223.singlePlayer(activity))return;
+     closeNearby();roomPassword198="";nearbyResume=null;nearbyResuming=false;multiplayerSetup=false;multiplayerSaves=true;
+     NativeBridge.endGame();activeGame=false;multiplayerGame=false;campaign=null;currentMission=null;lastOutcome=0;
+     nearbySetup=newCustomSetup113(true);installBundledMaps();customMaps=NativeMaps.list(gameFiles);if(customRace<0)customRace=1;
+@@ -3805,6 +3846,7 @@ final class NativeSurface extends SurfaceView
+   }
+ 
+   private void openNearby(boolean hosting) {
++    if(EngineStorage223.singlePlayer(activity))return;
+     if(!requireCurrentImports160())return;
+     closeNearby();multiplayerProblem139="";final int generation=nearbyGeneration;
+     nearby=new RoomMatch(hosting,customRace,selectedProfile,new RoomMatch.Engine(){
+@@ -4497,6 +4539,7 @@ final class NativeSurface extends SurfaceView
+   }
+   private void toggleMatchOption113(int option) {
+     if(!matchOptionsEditable113())return;
++    if(option==MatchSetup.SUPPLY_400&&(!EngineStorage223.singlePlayer(activity)||multiplayerSetup||matchOptionsRoom113))return;
+     MatchSetup setup=matchOptionsSetup113;
+     if(option==0&&setup.useMapSettings)return;
+     int next=option==0?setup.matchOptions113:setup.matchOptions113^option;
+@@ -4507,6 +4550,50 @@ final class NativeSurface extends SurfaceView
+       prefs.edit().putInt("custom-match-options113",setup.matchOptions113).apply();
+     } catch(Exception e) {hint=e.getMessage();closeMatchOptions113();modal="map-error";}
+   }
++  private int unitCapacity223(int options) {
++    switch(options & 224) {
++      case 32: return 1700;
++      case 64: return 5000;
++      case 96: return 7500;
++      case 128: return 10000;
++      default: return 3400;
++    }
++  }
++
++  private void cycleUnitCapacity223() {
++    if(!EngineStorage223.singlePlayer(activity)||multiplayerSetup||matchOptionsRoom113)return;
++    if(!matchOptionsEditable113())return;
++    MatchSetup setup=matchOptionsSetup113;
++    int code=setup.matchOptions113 & 224;
++    int nextCode;
++    switch(code) {
++      case 32: nextCode=0; break;
++      case 0: nextCode=64; break;
++      case 64: nextCode=96; break;
++      case 96: nextCode=128; break;
++      default: nextCode=32; break;
++    }
++
++    int next=(setup.matchOptions113 & ~224)|nextCode;
++    if(!MatchSetup.validMatchOptions113(next))return;
++
++    try {
++      if(matchOptionsRoom113)
++        nearby.changeMatchOptions113(next,setup.heroMode);
++      else
++        setup.matchOptions113=next;
++
++      prefs.edit().putInt(
++        "custom-match-options113",setup.matchOptions113
++      ).apply();
++
++    } catch(Exception e) {
++      hint=e.getMessage();
++      closeMatchOptions113();
++      modal="map-error";
++    }
++  }
++
+   private void setExpandedLarvaSelection114(boolean expanded) {
+     if(!matchOptionsEditable113())return;
+     if(matchOptionsSetup113.matchOption113(MatchSetup.EXPANDED_LARVA_SELECTION113)!=expanded)
+@@ -4535,9 +4622,16 @@ final class NativeSurface extends SurfaceView
+     drawEudOption107(c,"Workers harvest at match start",x+20,y+250,460,28,()->toggleMatchOption113(MatchSetup.AUTO_HARVEST113),editable,setup.matchOption113(MatchSetup.AUTO_HARVEST113));
+     body(c,PortText.text("Only idle starting workers auto-harvest."),x+20,y+282,460,30);
+     drawEudOption107(c,"Smart casting",x+20,y+316,460,28,()->toggleMatchOption113(MatchSetup.SMART_CAST113),editable,setup.matchOption113(MatchSetup.SMART_CAST113));
++    if(EngineStorage223.singlePlayer(activity)&&!multiplayerSetup&&!matchOptionsRoom113) {
++    drawEudOption107(c,"Supply Limit: 400 (off: 200)",x+20,y+348,460,28,()->toggleMatchOption113(MatchSetup.SUPPLY_400),editable,setup.matchOption113(MatchSetup.SUPPLY_400));
++    redButton(c,"Unit Capacity: "+unitCapacity223(setup.matchOptions113),
++        x+20,y+378,460,26,this::cycleUnitCapacity223,editable);
++    redButton(c,"Close",x+170,y+height-30,160,26,this::closeMatchOptions113,true);
++    } else {
+     body(c,PortText.text("Smart casting uses one eligible caster per cast."),x+20,y+348,460,30);
+     if(!editable)uiLine(c,PortText.text(matchOptionsRoom113&&nearby.resuming?"These options are saved with the match.":"Only the host can change match options."),glue.small,x+20,y+378,460,14,0,2);
+     redButton(c,"Close",x+170,y+height-44,160,28,this::closeMatchOptions113,true);
++    }
+     return true;
+   }
+ 
+@@ -6038,7 +6132,7 @@ final class NativeSurface extends SurfaceView
+       navigationOption(c, "Force victory (end match)", x + 26, y + 158, 320, () -> {NativeBridge.command(13, 1, 0, 0, 0); modal = "";});
+       toggle(c,"Invincibility",NativeBridge.value(22,0)!=0,x+26,y+200,
+           ()->NativeBridge.command(29,NativeBridge.value(22,0)==0?1:0,0,0,0));
+-      toggle(c,"Unlimited supply (200)",NativeBridge.value(24,0)!=0,x+26,y+238,
++      toggle(c,EngineStorage223.singlePlayer(activity)?"Unlimited supply":"Unlimited supply (200)",NativeBridge.value(24,0)!=0,x+26,y+238,
+           ()->NativeBridge.command(30,NativeBridge.value(24,0)==0?1:0,0,0,0));
+     } else if (modal.equals("controls") || modal.startsWith("control-")) {
+       drawControls(c, x, y);
+@@ -6969,7 +7063,14 @@ final class NativeSurface extends SurfaceView
+     return true;
+   }
+ 
+-  private NativeSaves saveStore() {return new NativeSaves(multiplayerSaves?new File(files,"multiplayer"):files);}
++  private NativeSaves saveStore() {
++    if (multiplayerSaves && EngineStorage223.singlePlayer(activity)) {
++      throw new IllegalStateException("Multiplayer saves require the stock engine");
++    }
++    return new NativeSaves(multiplayerSaves
++        ? new File(files,"multiplayer")
++        : playerFiles223);
++  }
+ 
+   private void releaseSavedMap() {
+     if (activeMapSource!=null && activeMapSource.getName().startsWith("saved-map-")) activeMapSource.delete();
+diff --git a/app/src/main/java/org/openbw/androidtest/ProfileBackup151.java b/app/src/main/java/org/openbw/androidtest/ProfileBackup151.java
+index 283f03a..f6aeb07 100644
+--- a/app/src/main/java/org/openbw/androidtest/ProfileBackup151.java
++++ b/app/src/main/java/org/openbw/androidtest/ProfileBackup151.java
+@@ -16,6 +16,7 @@ final class ProfileBackup151 {
+     JSONObject read() throws Exception;
+     void write(JSONObject value) throws Exception;
+   }
++  private static String profileFormat223(){return EngineProcess223.name().endsWith(":singleplayer")?"StarDroid-profile-sp223":"StarDroid-profile";}
+   private static String hex(byte[] bytes) {
+     StringBuilder s=new StringBuilder();for(byte b:bytes)s.append(String.format(Locale.ROOT,"%02x",b&255));return s.toString();
+   }
+@@ -94,7 +95,7 @@ final class ProfileBackup151 {
+         try(InputStream in=new FileInputStream(file)){hash=copy(in,zip,SAVE_LIMIT);}zip.closeEntry();
+         saves.put(new JSONObject().put("name",slot(i)).put("bytes",file.length()).put("sha256",hash));
+       }
+-      JSONObject manifest=new JSONObject().put("format","StarDroid-profile").put("version",1)
++      JSONObject manifest=new JSONObject().put("format",profileFormat223()).put("version",1)
+         .put("profile",profile).put("saves",saves);
+       byte[] data=manifest.toString().getBytes(StandardCharsets.UTF_8);
+       if(data.length>META_LIMIT)throw new IOException("Profile metadata is too large");
+@@ -150,7 +151,7 @@ final class ProfileBackup151 {
+           zip.closeEntry();
+         }
+       }
+-      if(manifest==null||!manifest.getString("format").equals("StarDroid-profile")||manifest.getInt("version")!=1)
++      if(manifest==null||!manifest.getString("format").equals(profileFormat223())||manifest.getInt("version")!=1)
+         throw new IOException("This is not a supported StarDroid profile backup");
+       JSONObject profile=manifest.getJSONObject("profile");validateProfiles(profile);
+       JSONArray saves=manifest.getJSONArray("saves");Set<String> listed=new HashSet<>();
+diff --git a/app/src/main/java/org/openbw/androidtest/SinglePlayerActivity223.java b/app/src/main/java/org/openbw/androidtest/SinglePlayerActivity223.java
+new file mode 100644
+index 0000000..7429392
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/SinglePlayerActivity223.java
+@@ -0,0 +1,8 @@
++package org.openbw.androidtest;
++
++/**
++ * Single-player game host.
++ * The engine and private storage are selected by process.
++ */
++public final class SinglePlayerActivity223 extends MainActivity {
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/SinglePlayerGateActivity223.java b/app/src/main/java/org/openbw/androidtest/SinglePlayerGateActivity223.java
+new file mode 100644
+index 0000000..5a464ea
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/SinglePlayerGateActivity223.java
+@@ -0,0 +1,4 @@
++package org.openbw.androidtest;
++
++public final class SinglePlayerGateActivity223 extends EngineGateActivity223 {
++}
+diff --git a/app/src/main/java/org/openbw/androidtest/StockEngineGateActivity223.java b/app/src/main/java/org/openbw/androidtest/StockEngineGateActivity223.java
+new file mode 100644
+index 0000000..a312a64
+--- /dev/null
++++ b/app/src/main/java/org/openbw/androidtest/StockEngineGateActivity223.java
+@@ -0,0 +1,4 @@
++package org.openbw.androidtest;
++
++public final class StockEngineGateActivity223 extends EngineGateActivity223 {
++}
