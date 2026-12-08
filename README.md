@@ -1,6 +1,6 @@
-# StarDroid Universal Patcher V2.2
+# StarDroid Universal Patcher V2.2.1
 
-## V2.2.1 Branding Edition — release candidate validated
+## V2.2.1 Branding Edition — Stable release
 
 Developed by **khuongduyitvl** (original patcher and modifications). Original StarDroid by ToadWarrior; powered by OpenBW.
 
@@ -10,7 +10,7 @@ Developed by **khuongduyitvl** (original patcher and modifications). Original St
 - Supported upstream version remains 1.9.40. Same signing certificate retained.
 - V2.2.1 APK SHA-256: `48870fb7321d98a614fcd47cc37e9cbfd4865281994bff4fea5d99dc49d0921c`.
 
-V2.2.1 release assets and updated source are pending upload from the maintainer's Windows build machine. Until publication, the V2.2.0 release below remains the published baseline. Third-party redistribution rights remain under review.
+[Download V2.2.1 Stable](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.1). APK and Branding Builder are published; the updated Java source snapshot is pending upload. V2.2.0 remains available as the previous release. Third-party redistribution rights remain under review.
 
 An unofficial Android patcher for StarDroid 1.9.40, providing optional extended single-player capacity while preserving the original multiplayer engine.
 
@@ -61,11 +61,11 @@ After verifying a backup and resolving any signature mismatch, the intended work
 
 ## Download and installation guide
 
-[Stable release v2.2.0](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.0)
+[Latest stable release v2.2.1](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.1)
 
-Android users download `StarDroid-Universal-Patcher-V2.2.apk`. The PowerShell builder is for developers only.
+Android users download `StarDroid-Universal-Patcher-V2.2.1.apk`. The PowerShell builder is for developers only.
 
-APK SHA-256: `86cbea91b846f3bc8d9af47d18a853a9f024ccb239b01f30f74d3acb1e9e90a4`.
+APK SHA-256: `48870fb7321d98a614fcd47cc37e9cbfd4865281994bff4fea5d99dc49d0921c`.
 
 1. Install the patcher and open it.
 2. Leave the catalog URL empty for the embedded offline payload.
