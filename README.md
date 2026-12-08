@@ -1,10 +1,17 @@
-# StarDroid Universal Patcher V2.1
+# StarDroid Universal Patcher V2.2
 
 An unofficial Android patcher for StarDroid 1.9.40, providing optional extended single-player capacity while preserving the original multiplayer engine.
 
-**Status: Private review build — public distribution pending upstream approval and licensing review.**
+**Status: Stable for StarDroid 1.9.40 — upstream author has granted permission to fork, as reported by the maintainer. Third-party distribution rights remain under review.**
 
-## What's new in V2.1
+## What's new in V2.2
+
+- Clean installation guidance for official APKs with a different signer; back up and verify data before uninstalling.
+- Same-signer patched updates retain application data in tested scenarios.
+- Unified Windows builder with release verification, rebuild and catalog approval checks.
+- Catalog sequence 3 is the stable baseline (game versionCode 222).
+
+## Inherited V2.1 features
 
 - Automatic switching between Original Mode and Extended Single Player without manually closing the app.
 - Signed update catalogs with offline installation and HTTPS payload retrieval.
@@ -38,13 +45,13 @@ The two engines use separate Android processes and an exclusive session lock. V2
 
 The patcher (`org.stardroid.patcher`) is a separate application. The modified game retains the original package name (`org.openbw.androidtest`) but uses a different signing certificate. Android rejects an in-place installation over the official APK; the two game builds cannot currently coexist. Back up game data before considering any replacement. Do not uninstall the official game merely to try this patch without a verified backup.
 
-Once distribution is authorized, the intended workflow is to install the patcher, select **APPLY PATCH & INSTALL**, approve Android's installation prompt, then select **OPEN STARDROID**. No public download is offered at this stage.
+After verifying a backup and resolving any signature mismatch, the intended workflow is to install the patcher, select **APPLY PATCH & INSTALL**, approve Android's installation prompt, then select **OPEN STARDROID**. A complete backup of private application data is not guaranteed.
 
 ## Update mechanism
 
 V1 installed a fixed prebuilt payload. V2 introduced signed catalogs and compatible payload updates. V2.1 integrates engine switching into the build pipeline.
 
-The patcher installs a verified, prebuilt signed APK; it does not patch arbitrary upstream APKs directly on the phone. A new upstream release must be processed and tested by the builder before a new catalog can be issued. Future upstream compatibility is not guaranteed.
+The patcher installs a verified, prebuilt signed APK; it does not patch arbitrary upstream APKs directly on the phone. A new upstream release must be processed and tested by the builder before a new catalog can be issued. The current builder stops for review on versions newer than 1.9.40; APK signing is a separate step. Future upstream compatibility is not guaranteed.
 
 ## Validation
 
@@ -56,6 +63,8 @@ User-reported functional results on the test device:
 | Local HTTPS update (test CA build) | 6/6 PASS |
 | Production patcher and offline installation | 6/6 PASS |
 | Total | 21/21 PASS |
+
+V2.2 additional maintainer-reported tests: update and clean installation 12/12, rebuild gameplay 8/8, catalog security 3/3, RSA signing 3/3, and rejection of a non-increasing versionCode. These are functional tests, not independent benchmarks. Full new-version catalog issuance remains untested.
 
 The production patcher uses standard Android TLS trust. The HTTPS test used a private local server and a test-specific CA; a production update endpoint has not been validated.
 
@@ -77,4 +86,4 @@ The production patcher uses standard Android TLS trust. The HTTPS test used a pr
 
 This is an independent, unofficial project, not endorsed by the original StarDroid developers or Blizzard Entertainment. Users must supply legally obtained game assets.
 
-Upstream approval and applicable third-party licensing requirements are under review. Public APK and source distribution remain on hold. No blanket license is asserted for upstream code.
+The upstream author has consented to a fork. Applicable third-party licensing requirements still need review before public redistribution of bundled code and APKs. No blanket license is asserted for upstream code.
