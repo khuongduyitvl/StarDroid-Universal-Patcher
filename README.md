@@ -1,6 +1,6 @@
-# StarDroid Universal Patcher V2.2.1
+# StarDroid Universal Patcher V2.2.2
 
-## V2.2.2 Visual Edition — validated release candidate
+## V2.2.2 Visual Edition — Stable release
 
 Developed by **khuongduyitvl** (patcher and modifications). Original StarDroid by ToadWarrior; powered by OpenBW.
 
@@ -10,7 +10,7 @@ Developed by **khuongduyitvl** (patcher and modifications). Original StarDroid b
 - Supported upstream: 1.9.40. Extended capacity remains single-player only.
 - Patcher SHA-256: `a1ae8f379d59ed03c8e3118b3b596d59bce023c839270aa2f97ba2056236b21b`.
 
-V2.2.2 release assets and updated source are pending upload from the Windows build machine. V2.2.1 remains the published baseline until upload is confirmed. Third-party redistribution rights remain under review.
+[Latest Stable V2.2.2](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.2) — APK and Visual Builder published. Updated Java source snapshot remains pending upload. V2.2.1 is the previous release. Third-party redistribution rights remain under review.
 
 ## V2.2.1 Branding Edition — Stable release
 
