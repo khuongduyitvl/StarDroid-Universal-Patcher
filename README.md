@@ -47,6 +47,23 @@ The patcher (`org.stardroid.patcher`) is a separate application. The modified ga
 
 After verifying a backup and resolving any signature mismatch, the intended workflow is to install the patcher, select **APPLY PATCH & INSTALL**, approve Android's installation prompt, then select **OPEN STARDROID**. A complete backup of private application data is not guaranteed.
 
+## Download and installation guide
+
+[Stable release v2.2.0](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.0)
+
+Android users download `StarDroid-Universal-Patcher-V2.2.apk`. The PowerShell builder is for developers only.
+
+APK SHA-256: `86cbea91b846f3bc8d9af47d18a853a9f024ccb239b01f30f74d3acb1e9e90a4`.
+
+1. Install the patcher and open it.
+2. Leave the catalog URL empty for the embedded offline payload.
+3. Select **APPLY PATCH & INSTALL**.
+4. If the official game is installed, follow the signature mismatch instructions. Export supported profile/save data and verify your backup before uninstalling the official game. Do not proceed if important data cannot be backed up.
+5. After uninstalling the incompatible official APK, install the patched game using the patcher and approve Android's installation prompt.
+6. Restore supported backed-up data if needed, select **OPEN STARDROID**, and choose Original Mode or Extended Single Player.
+
+For a compatible existing patched installation, approve the same-signer update without uninstalling. On a device without StarDroid, install the payload directly. Official APK updates cannot overwrite the independently signed patched game.
+
 ## Update mechanism
 
 V1 installed a fixed prebuilt payload. V2 introduced signed catalogs and compatible payload updates. V2.1 integrates engine switching into the build pipeline.
