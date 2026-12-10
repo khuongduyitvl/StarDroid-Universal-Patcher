@@ -1,4 +1,16 @@
-# StarDroid Universal Patcher V2.2.2
+# StarDroid Universal Patcher V2.2.3
+
+## V2.2.3 Extended Selection Edition — Stable release
+
+- Extended single-player selection, control groups and multi-Hatchery Larva selection: up to 24 units; updated HUD and extended replay support.
+- Original Engine selection remains 12; original multiplayer and six visual modes preserved in maintainer tests.
+- Maximum engine capacity: 10,000 units. ARM64 and x86_64 builds completed.
+- Maintainer-reported tests: game 13/13 and patcher 8/8 PASS.
+- Game versionCode 225 (tested internal RC1 suffix retained), patcher versionCode 8, embedded signed catalog sequence 6.
+- Game SHA-256: `46143d40373e01dc75495d128257a87e1ce1336d7e771fddcf8ce3904e62cbfc`.
+- Patcher SHA-256: `7420f19c6a1404d4a730ae25aba3d0c68552e8abb7cecf12e0d35ae4788d7128`.
+
+[Latest Stable V2.2.3](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.3). Online catalog publication and third-party redistribution rights review remain pending.
 
 ## V2.2.2 Visual Edition — Stable release
 
@@ -10,7 +22,7 @@ Developed by **khuongduyitvl** (patcher and modifications). Original StarDroid b
 - Supported upstream: 1.9.40. Extended capacity remains single-player only.
 - Patcher SHA-256: `a1ae8f379d59ed03c8e3118b3b596d59bce023c839270aa2f97ba2056236b21b`.
 
-[Latest Stable V2.2.2](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.2) — APK and Visual Builder published. Updated Java source snapshot remains pending upload. V2.2.1 is the previous release. Third-party redistribution rights remain under review.
+[Previous Stable V2.2.2](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.2) — APK and Visual Builder published. Updated Java source snapshot remains pending upload. V2.2.1 is the previous release. Third-party redistribution rights remain under review.
 
 ## V2.2.1 Branding Edition — Stable release
 
@@ -73,11 +85,11 @@ After verifying a backup and resolving any signature mismatch, the intended work
 
 ## Download and installation guide
 
-[Latest stable release v2.2.1](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.1)
+[Latest stable release v2.2.3](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.3)
 
-Android users download `StarDroid-Universal-Patcher-V2.2.1.apk`. The PowerShell builder is for developers only.
+Android users download `StarDroid-Universal-Patcher-V2.2.3.apk`. The PowerShell builder is for developers only.
 
-APK SHA-256: `48870fb7321d98a614fcd47cc37e9cbfd4865281994bff4fea5d99dc49d0921c`.
+APK SHA-256: `7420f19c6a1404d4a730ae25aba3d0c68552e8abb7cecf12e0d35ae4788d7128`.
 
 1. Install the patcher and open it.
 2. Leave the catalog URL empty for the embedded offline payload.
