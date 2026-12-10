@@ -10,7 +10,7 @@
 - Game SHA-256: `46143d40373e01dc75495d128257a87e1ce1336d7e771fddcf8ce3904e62cbfc`.
 - Patcher SHA-256: `7420f19c6a1404d4a730ae25aba3d0c68552e8abb7cecf12e0d35ae4788d7128`.
 
-[Latest Stable V2.2.3](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.3). Online catalog publication and third-party redistribution rights review remain pending.
+[Latest Stable V2.2.3](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.3). Catalog sequence 6 is embedded in the patcher for offline installation; standalone catalog files are not intended for public distribution. Third-party redistribution rights review remains pending.
 
 ## V2.2.2 Visual Edition — Stable release
 
