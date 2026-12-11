@@ -1,4 +1,4 @@
-# StarDroid Universal Patcher V2.2.3
+# StarDroid Universal Patcher
 
 ## V2.2.3 Extended Selection Edition — Stable release
 
