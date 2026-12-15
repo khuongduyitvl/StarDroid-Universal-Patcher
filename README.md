@@ -1,5 +1,16 @@
 # StarDroid Universal Patcher
 
+## V2.2.4 Official — StarDroid 1.9.78
+
+- Extended single-player engine capacity: 10,000 units; ARM64-v8a and x86_64 builds.
+- Maintainer-reported gameplay 12/12 and Patcher 8/8 PASS. Original APK libraries and assets preserved in game build.
+- Game versionCode 260; Patcher versionCode 9; embedded RSA-signed catalog sequence 7.
+- Game SHA-256: 9642C0F5FC5FF20008298C1845CB00C9347E710B10350C247A0894EF659D62ED
+- Patcher SHA-256: BDBC66DBE2A514A90E5B1EFCD0229BAA2DD3C63F42AB624BFA71D7D769017AD7
+- [Official release](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.4). Upstream source: [StarDroid v1.9.78](https://github.com/kinopiowarrior/StarDroid/tree/v1.9.78). Patcher build and packaging source is not included in the current public distribution; applicable license obligations remain.
+- Standalone catalog files are not intended for public distribution. Third-party licensing requirements apply.
+
+Earlier release details below are historical.
 ## V2.2.3 Extended Selection Edition — Stable release
 
 - Extended single-player selection, control groups and multi-Hatchery Larva selection: up to 24 units; updated HUD and extended replay support.
@@ -10,7 +21,7 @@
 - Game SHA-256: `46143d40373e01dc75495d128257a87e1ce1336d7e771fddcf8ce3904e62cbfc`.
 - Patcher SHA-256: `7420f19c6a1404d4a730ae25aba3d0c68552e8abb7cecf12e0d35ae4788d7128`.
 
-[Latest Stable V2.2.3](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.3). Catalog sequence 6 is embedded in the patcher for offline installation; standalone catalog files are not intended for public distribution. Third-party redistribution rights review remains pending.
+[Previous Stable V2.2.3](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.3). Catalog sequence 6 is embedded in the patcher for offline installation; standalone catalog files are not intended for public distribution. Third-party redistribution rights review remains pending.
 
 ## V2.2.2 Visual Edition — Stable release
 
@@ -38,7 +49,7 @@ Developed by **khuongduyitvl** (original patcher and modifications). Original St
 
 An unofficial Android patcher for StarDroid 1.9.40, providing optional extended single-player capacity while preserving the original multiplayer engine.
 
-**Status: Stable for StarDroid 1.9.40 — upstream author has granted permission to fork, as reported by the maintainer. Third-party distribution rights remain under review.**
+**Status: V2.2.4 Stable for StarDroid 1.9.78. Upstream fork permission was reported by the maintainer; third-party license terms apply.**
 
 ## What's new in V2.2
 
@@ -75,7 +86,7 @@ The two engines use separate Android processes and an exclusive session lock. V2
 
 ## Compatibility and installation
 
-- Supported upstream release: StarDroid 1.9.40.
+- Supported upstream release for V2.2.4: StarDroid 1.9.78; earlier releases target 1.9.40.
 - Patcher minimum Android version: 8.0 (API 26); actual game compatibility depends on the device.
 - Tested on Sharp Aquos Sense 7 Plus, Android 14, Snapdragon 695 / Adreno 619.
 
@@ -85,11 +96,11 @@ After verifying a backup and resolving any signature mismatch, the intended work
 
 ## Download and installation guide
 
-[Latest stable release v2.2.3](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.3)
+[Latest stable release v2.2.4](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.4)
 
-Android users download `StarDroid-Universal-Patcher-V2.2.3.apk`. The PowerShell builder is for developers only.
+For V2.2.4, Android users download `StarDroid-Universal-Patcher-V2.2.4.apk` from the official release above. The current public distribution provides the tested APKs.
 
-APK SHA-256: `7420f19c6a1404d4a730ae25aba3d0c68552e8abb7cecf12e0d35ae4788d7128`.
+V2.2.4 Patcher APK SHA-256: BDBC66DBE2A514A90E5B1EFCD0229BAA2DD3C63F42AB624BFA71D7D769017AD7.
 
 1. Install the patcher and open it.
 2. Leave the catalog URL empty for the embedded offline payload.
@@ -104,7 +115,7 @@ For a compatible existing patched installation, approve the same-signer update w
 
 V1 installed a fixed prebuilt payload. V2 introduced signed catalogs and compatible payload updates. V2.1 integrates engine switching into the build pipeline.
 
-The patcher installs a verified, prebuilt signed APK; it does not patch arbitrary upstream APKs directly on the phone. A new upstream release must be processed and tested by the builder before a new catalog can be issued. The current builder stops for review on versions newer than 1.9.40; APK signing is a separate step. Future upstream compatibility is not guaranteed.
+The patcher installs a verified, prebuilt signed APK; it does not patch arbitrary upstream APKs directly on the phone. A new upstream release must be processed and tested by the builder before a new catalog can be issued. The V2.2.4 build recipe targets upstream v1.9.78; other releases require review. APK signing and gameplay validation remain mandatory. Future upstream compatibility is not guaranteed.
 
 ## Validation
 
@@ -139,4 +150,4 @@ The production patcher uses standard Android TLS trust. The HTTPS test used a pr
 
 This is an independent, unofficial project, not endorsed by the original StarDroid developers or Blizzard Entertainment. Users must supply legally obtained game assets.
 
-The upstream author has consented to a fork. Applicable third-party licensing requirements still need review before public redistribution of bundled code and APKs. No blanket license is asserted for upstream code.
+The upstream author has consented to a fork. Applicable third-party licensing and redistribution requirements remain the responsibility of the distributor. No blanket license is asserted for upstream code.
