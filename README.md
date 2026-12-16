@@ -6,13 +6,13 @@
 - Installed version, latest version and release date.
 - Separate manual updates for Patcher and original StarDroid.
 - No automatic downloads or installation.
-- Patcher versionCode 12; signed catalog sequence 7.
-- Bundled StarDroid 1.9.78 Extended 10K, unchanged.
+- Patcher versionCode 13; game versionCode 261; signed catalog sequence 8.
+- Bundled StarDroid 1.9.78 Extended 10K, synchronized to V2.2.5.
 - APK signing and integrity checks.
 
 [Download V2.2.5 Official](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.5)
 
-Patcher SHA-256: D46AB790A5302CB526189799F1E724BF0BC8FBD65F81436061C6A8ECFFC2FB87
+Patcher SHA-256: F0EE3A45B7205BE393835D2A40E2676A2F1D77C3193E26295B540BF6E28186D3
 
 [Original StarDroid source](https://github.com/kinopiowarrior/StarDroid/tree/v1.9.78)
 
@@ -172,4 +172,5 @@ The production patcher uses standard Android TLS trust. The HTTPS test used a pr
 This is an independent, unofficial project, not endorsed by the original StarDroid developers or Blizzard Entertainment. Users must supply legally obtained game assets.
 
 The upstream author has consented to a fork. Applicable third-party licensing and redistribution requirements remain the responsibility of the distributor. No blanket license is asserted for upstream code.
+
 
