@@ -1,5 +1,26 @@
 # StarDroid Universal Patcher
 
+## V2.2.5 Official - Manual Update Edition
+
+- Dual GitHub update checker.
+- Installed version, latest version and release date.
+- Separate manual updates for Patcher and original StarDroid.
+- No automatic downloads or installation.
+- Patcher versionCode 12; signed catalog sequence 7.
+- Bundled StarDroid 1.9.78 Extended 10K, unchanged.
+- APK signing and integrity checks.
+
+[Download V2.2.5 Official](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.5)
+
+Patcher SHA-256: D46AB790A5302CB526189799F1E724BF0BC8FBD65F81436061C6A8ECFFC2FB87
+
+[Original StarDroid source](https://github.com/kinopiowarrior/StarDroid/tree/v1.9.78)
+
+Original StarDroid by ToadWarrior, powered by OpenBW.
+Applicable license terms remain in effect.
+
+## Previous releases
+
 ## V2.2.4 Official — StarDroid 1.9.78
 
 - Extended single-player engine capacity: 10,000 units; ARM64-v8a and x86_64 builds.
@@ -96,7 +117,7 @@ After verifying a backup and resolving any signature mismatch, the intended work
 
 ## Download and installation guide
 
-[Latest stable release v2.2.4](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.4)
+[Previous stable release v2.2.4](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.4)
 
 For V2.2.4, Android users download `StarDroid-Universal-Patcher-V2.2.4.apk` from the official release above. The current public distribution provides the tested APKs.
 
@@ -151,3 +172,4 @@ The production patcher uses standard Android TLS trust. The HTTPS test used a pr
 This is an independent, unofficial project, not endorsed by the original StarDroid developers or Blizzard Entertainment. Users must supply legally obtained game assets.
 
 The upstream author has consented to a fork. Applicable third-party licensing and redistribution requirements remain the responsibility of the distributor. No blanket license is asserted for upstream code.
+
