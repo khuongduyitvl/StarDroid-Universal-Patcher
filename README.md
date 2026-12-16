@@ -1,5 +1,24 @@
 # StarDroid Universal Patcher
 
+## V2.2.6 Official - StarDroid 1.9.79
+
+- Upstream scenery/fog-edge rendering fix, Original Mode and Extended Singleplayer (10K).
+- ARM64-v8a and x86_64; Patcher versionCode 14, game versionCode 262, signed catalog sequence 9.
+- Dual GitHub update checker with separate manual update buttons.
+- Update Patcher, then select Apply Patch & Install to update the game.
+- Maintainer reports candidate testing successful.
+
+[Download V2.2.6 Official](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.6)
+
+Patcher SHA-256: 367C0B44E84103090CC0DCA79DECD61B6D1C86FCA8027522DA996FCB848C74D4
+Game SHA-256: BCE10907AB20DC4B4C03C78BB31801AFEE33A4D7644CDBB6DE7920491A0CFC78
+
+[Original StarDroid 1.9.79 source and release](https://github.com/kinopiowarrior/StarDroid/releases/tag/v1.9.79)
+
+Original StarDroid by ToadWarrior, powered by OpenBW. Applicable license terms remain in effect. Private Patcher and Builder source is not distributed.
+
+## Previous releases
+
 ## V2.2.5 Official - Manual Update Edition
 
 - Dual GitHub update checker.
@@ -70,7 +89,7 @@ Developed by **khuongduyitvl** (original patcher and modifications). Original St
 
 An unofficial Android patcher for StarDroid 1.9.40, providing optional extended single-player capacity while preserving the original multiplayer engine.
 
-**Status: V2.2.4 Stable for StarDroid 1.9.78. Upstream fork permission was reported by the maintainer; third-party license terms apply.**
+**Status: V2.2.6 Stable for StarDroid 1.9.79. Upstream fork permission was reported by the maintainer; third-party license terms apply.**
 
 ## What's new in V2.2
 
@@ -172,5 +191,6 @@ The production patcher uses standard Android TLS trust. The HTTPS test used a pr
 This is an independent, unofficial project, not endorsed by the original StarDroid developers or Blizzard Entertainment. Users must supply legally obtained game assets.
 
 The upstream author has consented to a fork. Applicable third-party licensing and redistribution requirements remain the responsibility of the distributor. No blanket license is asserted for upstream code.
+
 
 
