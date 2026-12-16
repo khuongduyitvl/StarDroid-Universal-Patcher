@@ -1,5 +1,25 @@
 # StarDroid Universal Patcher
 
+## V2.2.7 Official - StarDroid 1.9.80
+
+- Upstream v1.9.80 terrain-edge and scenery/fog rendering updates.
+- Extended Single Player (10K): corrected Cheat Supply HUD and reversible Reveal Map, including save/load state and recovery of legacy orphaned full-map views.
+- Older lost observation history or previously altered exploration flags cannot be reconstructed.
+- Original Mode native engine and multiplayer remain unchanged; ARM64-v8a and x86_64; Patcher versionCode 17, game versionCode 265, signed catalog sequence 12.
+- Maintainer-reported tests: CheatFix candidate 14/14 and Reveal Save Fix regression 6/6 (separate test runs).
+- Dual GitHub manual update checker. Update Patcher first, then select Apply Patch & Install; do not uninstall a same-signer patched installation.
+
+[Download V2.2.7 Official](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.7)
+
+Patcher SHA-256: 697D23711D2A66D4D52D93CF3B84CC3CA00890E32BDA5D40F2E6B5100E8A5153
+Game SHA-256: C2D816B941E143CA7B287AEB3DB243D1AC1D465F4D85B652042AF28CACD797D1
+
+[Original StarDroid 1.9.80 source and release](https://github.com/kinopiowarrior/StarDroid/releases/tag/v1.9.80) · [Upstream Cheat Supply HUD report #33](https://github.com/kinopiowarrior/StarDroid/issues/33)
+
+Original StarDroid by ToadWarrior, powered by OpenBW. This is an independent project. Applicable license terms remain in effect. Private Patcher and Builder source is not distributed.
+
+## Previous releases
+
 ## V2.2.6 Official - StarDroid 1.9.79
 
 - Upstream scenery/fog-edge rendering fix, Original Mode and Extended Singleplayer (10K).
@@ -87,16 +107,16 @@ Developed by **khuongduyitvl** (original patcher and modifications). Original St
 
 [Download V2.2.1 Stable](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.1). APK and Branding Builder are published; the updated Java source snapshot is pending upload. V2.2.0 remains available as the previous release. Third-party redistribution rights remain under review.
 
-An unofficial Android patcher for StarDroid 1.9.40, providing optional extended single-player capacity while preserving the original multiplayer engine.
+An unofficial Android patcher for StarDroid, providing optional extended single-player capacity while preserving the original multiplayer engine.
 
-**Status: V2.2.6 Stable for StarDroid 1.9.79. Upstream fork permission was reported by the maintainer; third-party license terms apply.**
+**Status: V2.2.7 Stable for StarDroid 1.9.80. Upstream fork permission was reported by the maintainer; third-party license terms apply.**
 
 ## What's new in V2.2
 
 - Clean installation guidance for official APKs with a different signer; back up and verify data before uninstalling.
 - Same-signer patched updates retain application data in tested scenarios.
 - Unified Windows builder with release verification, rebuild and catalog approval checks.
-- Catalog sequence 3 is the stable baseline (game versionCode 222).
+- Historical V2.2 baseline: catalog sequence 3 (game versionCode 222).
 
 ## Inherited V2.1 features
 
@@ -126,7 +146,7 @@ The two engines use separate Android processes and an exclusive session lock. V2
 
 ## Compatibility and installation
 
-- Supported upstream release for V2.2.4: StarDroid 1.9.78; earlier releases target 1.9.40.
+- Supported upstream release for V2.2.7: StarDroid 1.9.80. See previous release notes for older versions.
 - Patcher minimum Android version: 8.0 (API 26); actual game compatibility depends on the device.
 - Tested on Sharp Aquos Sense 7 Plus, Android 14, Snapdragon 695 / Adreno 619.
 
@@ -136,11 +156,11 @@ After verifying a backup and resolving any signature mismatch, the intended work
 
 ## Download and installation guide
 
-[Previous stable release v2.2.4](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.4)
+[Current stable release v2.2.7](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.7)
 
-For V2.2.4, Android users download `StarDroid-Universal-Patcher-V2.2.4.apk` from the official release above. The current public distribution provides the tested APKs.
+For V2.2.7, Android users download `StarDroid-Universal-Patcher-V2.2.7.apk` from the release above. The current public distribution provides the tested APKs.
 
-V2.2.4 Patcher APK SHA-256: BDBC66DBE2A514A90E5B1EFCD0229BAA2DD3C63F42AB624BFA71D7D769017AD7.
+V2.2.7 Patcher APK SHA-256: 697D23711D2A66D4D52D93CF3B84CC3CA00890E32BDA5D40F2E6B5100E8A5153.
 
 1. Install the patcher and open it.
 2. Leave the catalog URL empty for the embedded offline payload.
@@ -155,7 +175,7 @@ For a compatible existing patched installation, approve the same-signer update w
 
 V1 installed a fixed prebuilt payload. V2 introduced signed catalogs and compatible payload updates. V2.1 integrates engine switching into the build pipeline.
 
-The patcher installs a verified, prebuilt signed APK; it does not patch arbitrary upstream APKs directly on the phone. A new upstream release must be processed and tested by the builder before a new catalog can be issued. The V2.2.4 build recipe targets upstream v1.9.78; other releases require review. APK signing and gameplay validation remain mandatory. Future upstream compatibility is not guaranteed.
+The patcher installs a verified, prebuilt signed APK; it does not patch arbitrary upstream APKs directly on the phone. A new upstream release must be processed and tested by the builder before a new catalog can be issued. The V2.2.7 build targets upstream v1.9.80; other releases require review. APK signing and gameplay validation remain mandatory. Future upstream compatibility is not guaranteed.
 
 ## Validation
 
@@ -178,7 +198,7 @@ The production patcher uses standard Android TLS trust. The HTTPS test used a pr
 - The 10,000-unit setting is an engine capacity, not proof that 10,000 simultaneously active units run smoothly.
 - Remastered graphics performance, FPS, memory consumption and sustained high-unit-count performance have not been systematically benchmarked.
 - Extended capacity selection in Campaign and UMS remains unverified.
-- Newer official StarDroid releases and x86_64 gameplay have not been validated.
+- Upstream releases newer than 1.9.80 and x86_64 gameplay have not been independently validated.
 
 ## Credits
 
@@ -191,6 +211,7 @@ The production patcher uses standard Android TLS trust. The HTTPS test used a pr
 This is an independent, unofficial project, not endorsed by the original StarDroid developers or Blizzard Entertainment. Users must supply legally obtained game assets.
 
 The upstream author has consented to a fork. Applicable third-party licensing and redistribution requirements remain the responsibility of the distributor. No blanket license is asserted for upstream code.
+
 
 
 
