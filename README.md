@@ -35,20 +35,6 @@ An unofficial Android patcher for StarDroid, providing optional extended single-
 
 **Status: V2.2.9 Stable for StarDroid 1.9.81. Upstream fork permission was reported by the maintainer; third-party license terms apply.**
 
-## What's new in V2.2
-
-- Clean installation guidance for official APKs with a different signer; back up and verify data before uninstalling.
-- Same-signer patched updates retain application data in tested scenarios.
-- Unified Windows builder with release verification, rebuild and catalog approval checks.
-- Historical V2.2 baseline: catalog sequence 3 (game versionCode 222).
-
-## Inherited V2.1 features
-
-- Automatic switching between Original Mode and Extended Single Player without manually closing the app.
-- Signed update catalogs with offline installation and HTTPS payload retrieval.
-- Integrated build pipeline for the currently supported upstream release.
-- Updated launcher icon and production patcher.
-
 ## Features
 
 - No root required.
