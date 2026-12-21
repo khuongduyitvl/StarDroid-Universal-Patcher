@@ -1,24 +1,39 @@
 # StarDroid Universal Patcher
 
-## V2.2.8 Official - StarDroid 1.9.81
+## V2.2.9 Official - StarDroid 1.9.81
 
-[Download V2.2.8 Official](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.8) · [Upstream release and source](https://github.com/kinopiowarrior/StarDroid/releases/tag/v1.9.81) · [Player guide](https://github.com/kinopiowarrior/StarDroid/blob/v1.9.81/docs/PLAYER-GUIDE.md)
+[Download V2.2.9 Official](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.9) · [Upstream release and source](https://github.com/kinopiowarrior/StarDroid/releases/tag/v1.9.81)
 
-- Both engines use the [upstream Supply HUD fix](https://github.com/kinopiowarrior/StarDroid/issues/33). Unlimited supply shows your main race and any additional race using or providing supply.
-- **Radio Free Zerg** requires music from your game installation. Check **App Options → Installed content**. If needed, import your original `BroodWar.mpq` or a complete Remastered installation containing the track. Play Zerg in single-player Brood War and select **Miscellaneous → Cheats → Radio Free Zerg**, or type `radio free zerg`.
-- Extended Single Player retains the 10,000-unit option and the reversible Reveal Map switch across saves. Original Mode uses the upstream multiplayer engine.
-- ARM64-v8a and x86_64. Patcher versionCode 18, game versionCode 266, signed catalog sequence 13.
+- A new left-side idle-worker button selects idle SCVs, Probes or Drones across the map. If you own multiple worker types, the button opens separate race buttons with their own idle counts. Workers from different races are never combined in one selection.
+- The three side controls share equal spacing in a vertically centered column, with HUD and minimap clearance.
+- Double-tap a completed production building to select every owned building of that same type across the map, including buildings outside the screen. This production group has no separate 12- or 24-building selection cap.
+- Issue production and rally commands to the group. Normal prerequisites, power, resources, supply and queue limits still apply. Non-production buildings are excluded.
+- Hatchery, Lair and Hive form separate groups. Select Larva collects the larvae linked to the selected buildings. Double-tap again to include newly built structures.
+- Move uses a green targeting cursor. Attack and Attack Move use red, including empty ground. Order confirmation feedback follows the same colors. Touch, mouse and gamepad input are supported.
+- Extended Single Player retains configurable capacity up to 10,000 units and the reversible Reveal Map setting across saves. Original Mode retains the upstream engine for multiplayer and LAN.
+- Retains the upstream Supply HUD fix and Radio Free Zerg support with music imported from your own game installation.
 
-Install the Patcher update and choose **Apply Patch & Install**. Keep your existing patched installation when the signing certificate matches.
+These additions apply to Extended Single Player. Enable **Double tap selects same type** in Controls. A group command requests one unit per eligible building. The xN label reports group size. Select one building to use its individual upgrade, cancellation or lift commands.
+
+| Order | Cursor color |
+| --- | --- |
+| Move | Green |
+| Attack / Attack Move | Red |
+
+Maintainer-reported Android testing passed. Patcher versionCode 19, game versionCode 267, catalog sequence 14. Release date 2026-12-21 (Vietnam).
+
+Install the Patcher update and choose **Apply Patch & Install**. Keep an existing same-signer patched installation. If replacing the V2.2.9 test build, install the Official signed game APK in place.
 
 | APK | SHA-256 |
 | --- | --- |
-| Patcher | `967AAF66CE35482E9D231CA67F5C89B2F2FE2CFB3128F7E3ECA0769A1E34FD14` |
-| Game | `CF12C7CBA5861D0C273A47F0F28A95704191B49D13948E2129743EE3DD6A7BF7` |
+| [StarDroid-Universal-Patcher-V2.2.9.apk](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/download/v2.2.9/StarDroid-Universal-Patcher-V2.2.9.apk) | `a1a63dbcd097b801db8da959f4745ed474d0328ca11d96e9d3d733d7cf5f1943` |
+| [StarDroid-1.9.81-V2.2.9-Signed.apk](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/download/v2.2.9/StarDroid-1.9.81-V2.2.9-Signed.apk) | `5b78fcde14eebc9113695441290318c54e095cca211331e9ae59b2369726e80e` |
+
+Release assets include only APKs, checksums and release information. Private Patcher and build sources remain private.
 
 An unofficial Android patcher for StarDroid, providing optional extended single-player capacity while preserving the original multiplayer engine.
 
-**Status: V2.2.8 Stable for StarDroid 1.9.81. Upstream fork permission was reported by the maintainer; third-party license terms apply.**
+**Status: V2.2.9 Stable for StarDroid 1.9.81. Upstream fork permission was reported by the maintainer; third-party license terms apply.**
 
 ## What's new in V2.2
 
@@ -55,7 +70,7 @@ The two engines use separate Android processes and an exclusive session lock. Th
 
 ## Compatibility and installation
 
-- Supported upstream release for V2.2.8: StarDroid 1.9.81. See previous release notes for older versions.
+- Supported upstream release for V2.2.9: StarDroid 1.9.81. See previous release notes for older versions.
 - Patcher minimum Android version: 8.0 (API 26); actual game compatibility depends on the device.
 - Tested on Sharp Aquos Sense 7 Plus, Android 14, Snapdragon 695 / Adreno 619.
 
@@ -65,11 +80,11 @@ After verifying a backup and resolving any signature mismatch, the intended work
 
 ## Download and installation guide
 
-[Current stable release v2.2.8](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.8)
+[Current stable release v2.2.9](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.9)
 
-For V2.2.8, Android users download `StarDroid-Universal-Patcher-V2.2.8.apk` from the release above. Verify the APK against SHA256SUMS.txt before installing.
+For V2.2.9, Android users download `StarDroid-Universal-Patcher-V2.2.9.apk` from the release above. Verify the APK against SHA256SUMS.txt before installing.
 
-V2.2.8 Patcher APK SHA-256: 967AAF66CE35482E9D231CA67F5C89B2F2FE2CFB3128F7E3ECA0769A1E34FD14.
+V2.2.9 Patcher APK SHA-256: a1a63dbcd097b801db8da959f4745ed474d0328ca11d96e9d3d733d7cf5f1943.
 
 1. Install the patcher and open it.
 2. Leave the catalog URL empty for the embedded offline payload.
@@ -84,7 +99,7 @@ For a compatible existing patched installation, approve the same-signer update w
 
 V1 installed a fixed prebuilt payload. V2 introduced signed catalogs and compatible payload updates. V2.1 integrates engine switching into the build pipeline.
 
-The patcher installs a verified, prebuilt signed APK; it does not patch arbitrary upstream APKs directly on the phone. A new upstream release must be processed and tested by the builder before a new catalog can be issued. The V2.2.8 build targets upstream v1.9.81; other releases require review. APK signing and gameplay validation remain mandatory. Future upstream compatibility is not guaranteed.
+The patcher installs a verified, prebuilt signed APK; it does not patch arbitrary upstream APKs directly on the phone. A new upstream release must be processed and tested by the builder before a new catalog can be issued. The V2.2.9 build targets upstream v1.9.81; other releases require review. APK signing and gameplay validation remain mandatory. Future upstream compatibility is not guaranteed.
 
 ## Earlier validation
 
@@ -122,6 +137,15 @@ This is an independent, unofficial project, not endorsed by the original StarDro
 The upstream author has consented to a fork. Applicable third-party licensing and redistribution requirements remain the responsibility of the distributor. No blanket license is asserted for upstream code.
 
 ## Previous releases
+
+## V2.2.8 Official - StarDroid 1.9.81
+
+Upstream Supply HUD fix, Radio Free Zerg import support and the Extended Reveal Map save fix. Patcher versionCode 18, game versionCode 266, signed catalog sequence 13.
+
+[Download V2.2.8 Official](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.8)
+
+Patcher SHA-256 `967AAF66CE35482E9D231CA67F5C89B2F2FE2CFB3128F7E3ECA0769A1E34FD14`.
+Game SHA-256 `CF12C7CBA5861D0C273A47F0F28A95704191B49D13948E2129743EE3DD6A7BF7`.
 
 ## V2.2.7 Official - StarDroid 1.9.80
 
