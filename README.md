@@ -1,5 +1,119 @@
 # StarDroid Universal Patcher
 
+## V2.3.0 Official - StarDroid 1.9.82
+
+[Download V2.3.0 Official](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.3.0) | [Upstream release and source](https://github.com/kinopiowarrior/StarDroid/releases/tag/v1.9.82)
+
+- Camera fixes from 1.9.82: anchored pinch and mouse zoom, finger re-entry and map edge behavior.
+- Optimized idle-worker counting and race classification, with a fresh idle-state check on selection. Separate SCV, Probe and Drone menus; no mixed-race selection.
+- Vertically aligned Attack, Move and Worker buttons; green Move and red Attack/Attack Move targeting.
+- Map-wide same-type production building selection and group production/rally; separate Hatchery, Lair and Hive groups. Normal resources, supply and queue limits still apply.
+- Extended Single Player up to 10,000 units, reversible Reveal Map across saves, Original Mode for multiplayer/LAN, Supply HUD and Radio Free Zerg import support.
+
+Extended additions are single-player only. Enable **Double tap selects same type** in Controls for production groups. Update the Patcher and choose **Apply Patch & Install** without uninstalling a compatible same-signer installation.
+
+Patcher versionCode 20, game versionCode 268, catalog sequence 15. ARM64-v8a and x86_64. Maintainer-approved device test prior to publication.
+
+| APK | SHA-256 |
+| --- | --- |
+| [StarDroid-Universal-Patcher-V2.3.0.apk](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/download/v2.3.0/StarDroid-Universal-Patcher-V2.3.0.apk) | f96018522e8d8b49674f33ffe16aab92146a9d5627f882f4ef51e28914f4c9ab |
+| [StarDroid-1.9.82-V2.3.0-Signed.apk](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/download/v2.3.0/StarDroid-1.9.82-V2.3.0-Signed.apk) | ab09ce678dfdd4b27dad17f2e3be9c7a58b0b5f23c87bbb02123c5f718370aa8 |
+
+Release assets are limited to the two APKs, checksums and release information. Private Patcher source, signing keys and build scripts are not attached. Applicable license obligations remain in effect.
+
+An unofficial Android patcher for StarDroid, providing optional extended single-player capacity while preserving the original multiplayer engine.
+
+**Status: V2.3.0 Stable for StarDroid 1.9.82. Upstream fork permission was reported by the maintainer; third-party license terms apply.**
+
+## Features
+
+- No root required.
+- Original multiplayer and LAN mode with original engine limits.
+- Extended single-player Melee unit capacity: 1,700 / 3,400 / 5,000 / 7,500 / 10,000.
+- Configurable Melee supply: 200 or 400.
+- Save, load and replay support, with separate extended-mode data.
+- RSA-signed catalogs, SHA-256 payload verification and APK signing certificate checks.
+
+## Dual Engine architecture
+
+| Original Mode | Extended Single Player |
+| --- | --- |
+| Original `libopenbw.so` | Modified `libopenbw_sp.so` |
+| Original unit and supply limits | Configurable extended capacity |
+| Original multiplayer / LAN | Single-player only |
+
+The two engines use separate Android processes and an exclusive session lock. The launcher shuts down the active engine before starting the other. Extended multiplayer is intentionally excluded.
+
+## Compatibility and installation
+
+- Supported upstream release for V2.3.0: StarDroid 1.9.82. See previous release notes for older versions.
+- Patcher minimum Android version: 8.0 (API 26); actual game compatibility depends on the device.
+- Tested on Sharp Aquos Sense 7 Plus, Android 14, Snapdragon 695 / Adreno 619.
+
+The patcher (`org.stardroid.patcher`) is a separate application. The modified game retains the original package name (`org.openbw.androidtest`) but uses a different signing certificate. Android rejects an in-place installation over the official APK; the two game builds cannot currently coexist. Back up game data before considering any replacement. Do not uninstall the official game merely to try this patch without a verified backup.
+
+After verifying a backup and resolving any signature mismatch, the intended workflow is to install the patcher, select **APPLY PATCH & INSTALL**, approve Android's installation prompt, then select **OPEN STARDROID**. A complete backup of private application data is not guaranteed.
+
+## Download and installation guide
+
+[Current stable release v2.3.0](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.3.0)
+
+For V2.3.0, Android users download `StarDroid-Universal-Patcher-V2.3.0.apk` from the release above. Verify the APK against SHA256SUMS.txt before installing.
+
+V2.3.0 Patcher APK SHA-256: f96018522e8d8b49674f33ffe16aab92146a9d5627f882f4ef51e28914f4c9ab.
+
+1. Install the patcher and open it.
+2. Leave the catalog URL empty for the embedded offline payload.
+3. Select **APPLY PATCH & INSTALL**.
+4. If the official game is installed, follow the signature mismatch instructions. Export supported profile/save data and verify your backup before uninstalling the official game. Do not proceed if important data cannot be backed up.
+5. After uninstalling the incompatible official APK, install the patched game using the patcher and approve Android's installation prompt.
+6. Restore supported backed-up data if needed, select **OPEN STARDROID**, and choose Original Mode or Extended Single Player.
+
+For a compatible existing patched installation, approve the same-signer update without uninstalling. On a device without StarDroid, install the payload directly. Official APK updates cannot overwrite the independently signed patched game.
+
+## Update mechanism
+
+V1 installed a fixed prebuilt payload. V2 introduced signed catalogs and compatible payload updates. V2.1 integrates engine switching into the build pipeline.
+
+The patcher installs a verified, prebuilt signed APK; it does not patch arbitrary upstream APKs directly on the phone. A new upstream release must be processed and tested by the builder before a new catalog can be issued. The V2.3.0 build targets upstream v1.9.82; other releases require review. APK signing and gameplay validation remain mandatory. Future upstream compatibility is not guaranteed.
+
+## Earlier validation
+
+These results cover earlier builds.
+
+| Test suite | Result |
+| --- | --- |
+| Integrated gameplay and engine switching | 9/9 PASS |
+| Local HTTPS update (test CA build) | 6/6 PASS |
+| Production patcher and offline installation | 6/6 PASS |
+| Total | 21/21 PASS |
+
+V2.2 additional maintainer-reported tests: update and clean installation 12/12, rebuild gameplay 8/8, catalog security 3/3, RSA signing 3/3, and rejection of a non-increasing versionCode. These are functional tests, not independent benchmarks. Full new-version catalog issuance remains untested.
+
+The production patcher uses standard Android TLS trust. The HTTPS test used a private local server and a test-specific CA; a production update endpoint has not been validated.
+
+## Known limitations
+
+- No extended multiplayer support or extended-limit multiplayer synchronization benchmarks.
+- The 10,000-unit setting is an engine capacity, not proof that 10,000 simultaneously active units run smoothly.
+- Remastered graphics performance, FPS, memory consumption and sustained high-unit-count performance have not been systematically benchmarked.
+- Extended capacity selection in Campaign and UMS remains unverified.
+- Upstream releases newer than 1.9.82 and x86_64 gameplay have not been independently validated.
+
+## Credits
+
+- [StarDroid](https://github.com/kinopiowarrior/StarDroid) and its contributors.
+- OpenBW contributors.
+- Blizzard Entertainment, creator of StarCraft.
+
+## Disclaimer and distribution
+
+This is an independent, unofficial project, not endorsed by the original StarDroid developers or Blizzard Entertainment. Users must supply legally obtained game assets.
+
+The upstream author has consented to a fork. Applicable third-party licensing and redistribution requirements remain the responsibility of the distributor. No blanket license is asserted for upstream code.
+
+## Previous releases
+
 ## V2.2.9 Official - StarDroid 1.9.81
 
 [Download V2.2.9 Official](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.9) · [Upstream release and source](https://github.com/kinopiowarrior/StarDroid/releases/tag/v1.9.81)
@@ -30,99 +144,6 @@ Install the Patcher update and choose **Apply Patch & Install**. Keep an existin
 | [StarDroid-1.9.81-V2.2.9-Signed.apk](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/download/v2.2.9/StarDroid-1.9.81-V2.2.9-Signed.apk) | `5b78fcde14eebc9113695441290318c54e095cca211331e9ae59b2369726e80e` |
 
 Release assets include only APKs, checksums and release information. Private Patcher and build sources remain private.
-
-An unofficial Android patcher for StarDroid, providing optional extended single-player capacity while preserving the original multiplayer engine.
-
-**Status: V2.2.9 Stable for StarDroid 1.9.81. Upstream fork permission was reported by the maintainer; third-party license terms apply.**
-
-## Features
-
-- No root required.
-- Original multiplayer and LAN mode with original engine limits.
-- Extended single-player Melee unit capacity: 1,700 / 3,400 / 5,000 / 7,500 / 10,000.
-- Configurable Melee supply: 200 or 400.
-- Save, load and replay support, with separate extended-mode data.
-- RSA-signed catalogs, SHA-256 payload verification and APK signing certificate checks.
-
-## Dual Engine architecture
-
-| Original Mode | Extended Single Player |
-| --- | --- |
-| Original `libopenbw.so` | Modified `libopenbw_sp.so` |
-| Original unit and supply limits | Configurable extended capacity |
-| Original multiplayer / LAN | Single-player only |
-
-The two engines use separate Android processes and an exclusive session lock. The launcher shuts down the active engine before starting the other. Extended multiplayer is intentionally excluded.
-
-## Compatibility and installation
-
-- Supported upstream release for V2.2.9: StarDroid 1.9.81. See previous release notes for older versions.
-- Patcher minimum Android version: 8.0 (API 26); actual game compatibility depends on the device.
-- Tested on Sharp Aquos Sense 7 Plus, Android 14, Snapdragon 695 / Adreno 619.
-
-The patcher (`org.stardroid.patcher`) is a separate application. The modified game retains the original package name (`org.openbw.androidtest`) but uses a different signing certificate. Android rejects an in-place installation over the official APK; the two game builds cannot currently coexist. Back up game data before considering any replacement. Do not uninstall the official game merely to try this patch without a verified backup.
-
-After verifying a backup and resolving any signature mismatch, the intended workflow is to install the patcher, select **APPLY PATCH & INSTALL**, approve Android's installation prompt, then select **OPEN STARDROID**. A complete backup of private application data is not guaranteed.
-
-## Download and installation guide
-
-[Current stable release v2.2.9](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/tag/v2.2.9)
-
-For V2.2.9, Android users download `StarDroid-Universal-Patcher-V2.2.9.apk` from the release above. Verify the APK against SHA256SUMS.txt before installing.
-
-V2.2.9 Patcher APK SHA-256: a1a63dbcd097b801db8da959f4745ed474d0328ca11d96e9d3d733d7cf5f1943.
-
-1. Install the patcher and open it.
-2. Leave the catalog URL empty for the embedded offline payload.
-3. Select **APPLY PATCH & INSTALL**.
-4. If the official game is installed, follow the signature mismatch instructions. Export supported profile/save data and verify your backup before uninstalling the official game. Do not proceed if important data cannot be backed up.
-5. After uninstalling the incompatible official APK, install the patched game using the patcher and approve Android's installation prompt.
-6. Restore supported backed-up data if needed, select **OPEN STARDROID**, and choose Original Mode or Extended Single Player.
-
-For a compatible existing patched installation, approve the same-signer update without uninstalling. On a device without StarDroid, install the payload directly. Official APK updates cannot overwrite the independently signed patched game.
-
-## Update mechanism
-
-V1 installed a fixed prebuilt payload. V2 introduced signed catalogs and compatible payload updates. V2.1 integrates engine switching into the build pipeline.
-
-The patcher installs a verified, prebuilt signed APK; it does not patch arbitrary upstream APKs directly on the phone. A new upstream release must be processed and tested by the builder before a new catalog can be issued. The V2.2.9 build targets upstream v1.9.81; other releases require review. APK signing and gameplay validation remain mandatory. Future upstream compatibility is not guaranteed.
-
-## Earlier validation
-
-These results cover earlier builds.
-
-| Test suite | Result |
-| --- | --- |
-| Integrated gameplay and engine switching | 9/9 PASS |
-| Local HTTPS update (test CA build) | 6/6 PASS |
-| Production patcher and offline installation | 6/6 PASS |
-| Total | 21/21 PASS |
-
-V2.2 additional maintainer-reported tests: update and clean installation 12/12, rebuild gameplay 8/8, catalog security 3/3, RSA signing 3/3, and rejection of a non-increasing versionCode. These are functional tests, not independent benchmarks. Full new-version catalog issuance remains untested.
-
-The production patcher uses standard Android TLS trust. The HTTPS test used a private local server and a test-specific CA; a production update endpoint has not been validated.
-
-## Known limitations
-
-- No extended multiplayer support or extended-limit multiplayer synchronization benchmarks.
-- The 10,000-unit setting is an engine capacity, not proof that 10,000 simultaneously active units run smoothly.
-- Remastered graphics performance, FPS, memory consumption and sustained high-unit-count performance have not been systematically benchmarked.
-- Extended capacity selection in Campaign and UMS remains unverified.
-- Upstream releases newer than 1.9.81 and x86_64 gameplay have not been independently validated.
-
-## Credits
-
-- [StarDroid](https://github.com/kinopiowarrior/StarDroid) and its contributors.
-- OpenBW contributors.
-- Blizzard Entertainment, creator of StarCraft.
-
-## Disclaimer and distribution
-
-This is an independent, unofficial project, not endorsed by the original StarDroid developers or Blizzard Entertainment. Users must supply legally obtained game assets.
-
-The upstream author has consented to a fork. Applicable third-party licensing and redistribution requirements remain the responsibility of the distributor. No blanket license is asserted for upstream code.
-
-## Previous releases
 
 ## V2.2.8 Official - StarDroid 1.9.81
 
