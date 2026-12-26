@@ -6,18 +6,19 @@
 
 - Camera fixes from 1.9.82: anchored pinch and mouse zoom, finger re-entry and map edge behavior.
 - Optimized idle-worker counting and race classification, with a fresh idle-state check on selection. Separate SCV, Probe and Drone menus; no mixed-race selection.
+- Idle-worker camera cycling: one owned worker race uses the main worker button; multiple races use only the corresponding SCV, Probe or Drone sub-button. The main button opens/closes the menu. Repeated presses cycle through live idle workers of that race and wrap around. Group selection is retained.
 - Vertically aligned Attack, Move and Worker buttons; green Move and red Attack/Attack Move targeting.
 - Map-wide same-type production building selection and group production/rally; separate Hatchery, Lair and Hive groups. Normal resources, supply and queue limits still apply.
 - Extended Single Player up to 10,000 units, reversible Reveal Map across saves, Original Mode for multiplayer/LAN, Supply HUD and Radio Free Zerg import support.
 
 Extended additions are single-player only. Enable **Double tap selects same type** in Controls for production groups. Update the Patcher and choose **Apply Patch & Install** without uninstalling a compatible same-signer installation.
 
-Patcher versionCode 20, game versionCode 268, catalog sequence 15. ARM64-v8a and x86_64. Maintainer-approved device test prior to publication.
+Patcher versionCode 20, game versionCode 268, catalog sequence 15. ARM64-v8a and x86_64. Maintainer-approved device test prior to publication. Existing V2.3.0 users should manually download and install both replacement APKs in place; the version number is unchanged.
 
 | APK | SHA-256 |
 | --- | --- |
-| [StarDroid-Universal-Patcher-V2.3.0.apk](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/download/v2.3.0/StarDroid-Universal-Patcher-V2.3.0.apk) | f96018522e8d8b49674f33ffe16aab92146a9d5627f882f4ef51e28914f4c9ab |
-| [StarDroid-1.9.82-V2.3.0-Signed.apk](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/download/v2.3.0/StarDroid-1.9.82-V2.3.0-Signed.apk) | ab09ce678dfdd4b27dad17f2e3be9c7a58b0b5f23c87bbb02123c5f718370aa8 |
+| [StarDroid-Universal-Patcher-V2.3.0.apk](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/download/v2.3.0/StarDroid-Universal-Patcher-V2.3.0.apk) | 3808c7d3eb1d363394d47a6aeb24a11a96a81599f0c393629b6b24b44d6d6b19 |
+| [StarDroid-1.9.82-V2.3.0-Signed.apk](https://github.com/khuongduyitvl/StarDroid-Universal-Patcher/releases/download/v2.3.0/StarDroid-1.9.82-V2.3.0-Signed.apk) | 86a0c942b64873a1153c6e3d2c8cc59a35c0af2b5816012a92bdbe6a7c2a8b6c |
 
 Release assets are limited to the two APKs, checksums and release information. Private Patcher source, signing keys and build scripts are not attached. Applicable license obligations remain in effect.
 
@@ -60,7 +61,7 @@ After verifying a backup and resolving any signature mismatch, the intended work
 
 For V2.3.0, Android users download `StarDroid-Universal-Patcher-V2.3.0.apk` from the release above. Verify the APK against SHA256SUMS.txt before installing.
 
-V2.3.0 Patcher APK SHA-256: f96018522e8d8b49674f33ffe16aab92146a9d5627f882f4ef51e28914f4c9ab.
+V2.3.0 Patcher APK SHA-256: 3808c7d3eb1d363394d47a6aeb24a11a96a81599f0c393629b6b24b44d6d6b19.
 
 1. Install the patcher and open it.
 2. Leave the catalog URL empty for the embedded offline payload.
